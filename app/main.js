@@ -549,7 +549,8 @@ function viewEquipment() {
   const famHtml = fams.map(f => {
     const ts = S.types.filter(t => t.family === f);
     const mi = ts.reduce((s, t) => s + (typeMi[t.code] || 0), 0);
-    return `<div class="family"><img src="${h(ts[0].art)}" alt="${h(f)} car"><div><h3>${h(f)}</h3><p class="sub">${fmtMi(mi)} miles ridden</p>
+    const arts = [...new Set(ts.map(t => t.art).filter(Boolean))];
+    return `<div class="family"><div class="fam-art">${arts.map(a => `<img src="${h(a)}" alt="${h(f)} car">`).join('')}</div><div><h3>${h(f)}</h3><p class="sub">${fmtMi(mi)} miles ridden</p>
       <ul>${ts.map(t => `<li><span>${h(t.label)}${t.generation ? ` (${h(t.generation)})` : ''}</span><span class="muted">${typeLegs[t.code] ? `${typeLegs[t.code]} leg${typeLegs[t.code] === 1 ? '' : 's'}, ${fmtMi(typeMi[t.code])} mi` : 'not yet'}</span></li>`).join('')}</ul></div></div>`;
   }).join('');
   const carRows = Object.entries(cars).sort((a, b) => b[1].legs.size - a[1].legs.size || a[0].localeCompare(b[0]))
