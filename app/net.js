@@ -50,12 +50,16 @@ export class Network {
     this.certainty = S.certainty; this.sources = S.sources;
     this.segs = S.segments.map(r => ({
       enc: r[0], mi: r[1], owner: S.owners[r[2]], line: S.lines[r[3]], flag: S.flags[r[4]],
-      cert: S.certainty[r[5]], src: S.sources[r[6]], a: r[7], b: r[8], _pts: null,
+      cert: S.certainty[r[5]], src: S.sources[r[6]], a: r[7], b: r[8], ops: r[9] || 1, _pts: null,
     }));
     this.stationNode = S.station_nodes;
     this.hops = hops.hops;
     this.stations = {};
-    for (const s of stations.stations) this.stations[s.code] = s;
+    this.alias = {};
+    for (const s of stations.stations) {
+      this.stations[s.code] = s;
+      for (const a of s.aliases || []) this.alias[a] = s.code;
+    }
     this.trains = trains.trains;
     this.rr = railroads;
     this.adj = new Map();
@@ -78,6 +82,17 @@ export class Network {
     const s = this.segs[i];
     if (!s._pts) s._pts = decodePolyline(s.enc);
     return s._pts;
+  }
+
+  /** Station code for a typed code (Amtrak's, or VIA's 4-letter one: TRTO -> TWO). */
+  code(c) {
+    c = String(c || '').trim().toUpperCase();
+    return this.stations[c] ? c : (this.alias[c] || '');
+  }
+
+  /** Miles of track each railway uses: {1: Amtrak, 2: VIA}. */
+  networkMiles(bit) {
+    return this.segs.reduce((t, s) => t + (s.ops & bit ? s.mi : 0), 0);
   }
 
   trainName(num) {

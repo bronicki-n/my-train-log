@@ -1,24 +1,27 @@
 # Fallen-flag coverage of the Amtrak network
 
-Built 2026-12-07 16:44 from Log Studio's track data. 8402 segments, 21337 miles of track (0 miles of it extra track from rules/extra_track.csv).
+Built 2026-12-07 17:04 from Log Studio's track data. 10944 segments, 28353 miles of track (0 miles of it extra track from rules/extra_track.csv).
 
 | Certainty | Miles | Share |
 |---|---:|---:|
-| sure | 20915 | 98.0% |
-| likely | 405 | 1.9% |
+| sure | 27183 | 95.9% |
+| likely | 1153 | 4.1% |
 | inferred | 17 | 0.1% |
+
+Amtrak uses 21336 miles of it, VIA Rail 7580.
 
 | Where the flag came from | Miles |
 |---|---:|
-| rules/flag_rules.csv | 12022 |
+| rules/flag_rules.csv | 19038 |
 | Log Studio's rules | 9298 |
 | Log Studio's inference (links, yards) | 13 |
-| neighbour inference here | 5 |
+| neighbour inference here | 4 |
 
 ## Miles by fallen flag
 
 | Flag | Railroad | Miles |
 |---|---|---:|
+| CN | Canadian National | 6683 |
 | SP | Southern Pacific | 3685 |
 | ATSF | Santa Fe | 2749 |
 | GN | Great Northern | 1624 |
@@ -32,6 +35,7 @@ Built 2026-12-07 16:44 from Log Studio's track data. 8402 segments, 21337 miles 
 | C&O | Chesapeake & Ohio | 678 |
 | SAL | Seaboard | 558 |
 | D&RGW | Denver & Rio Grande Western | 551 |
+| CP | Canadian Pacific | 471 |
 | NP | Northern Pacific | 430 |
 | MILW | Milwaukee Road | 404 |
 | B&O | Baltimore & Ohio | 403 |
@@ -44,7 +48,6 @@ Built 2026-12-07 16:44 from Log Studio's track data. 8402 segments, 21337 miles 
 | CV | Central Vermont | 188 |
 | B&M | Boston & Maine | 161 |
 | T&P | Texas & Pacific | 158 |
-| CN | Canadian National | 143 |
 | L&N | Louisville & Nashville | 138 |
 | N&W | Norfolk & Western | 130 |
 | MONON | Monon | 122 |
@@ -60,16 +63,17 @@ Built 2026-12-07 16:44 from Log Studio's track data. 8402 segments, 21337 miles 
 | NOPB | New Orleans Public Belt | 7 |
 | P&LE | Pittsburgh & Lake Erie | 6 |
 | NYCN | New York Connecting Railroad | 5 |
+| ACR | Algoma Central | 4 |
 | POST1950 | Built after 1950 (no 1950 railroad) | 3 |
 | C&EI | Chicago & Eastern Illinois | 3 |
 | WT | Washington Terminal Company | 3 |
 | KCS | Kansas City Southern | 3 |
 | PMJT | PRR-Milwaukee Road joint track (Chicago) | 3 |
+| TTR | Toledo Terminal Railroad | 3 |
 | CUS | Chicago Union Station Company | 2 |
 | CUT | Cincinnati Union Terminal Company | 2 |
 | MTFR | Minnesota Transfer Railway | 2 |
 | WAB | Wabash | 2 |
-| CP | Canadian Pacific | 1 |
 | IU | Indianapolis Union Railway | 1 |
 | FW&D | Fort Worth & Denver City | 0 |
 | BRC | Belt Railway of Chicago | 0 |
@@ -217,21 +221,36 @@ Built 2026-12-07 16:44 from Log Studio's track data. 8402 segments, 21337 miles 
 | GTW | CN | FLINT |  | 154.5 |
 | GTW | CN | HOLLY |  | 21.4 |
 | GTW | CN | SHORE LINE |  | 3.6 |
-| GTW | CN | STRATHROY |  | 0.0 |
+| CN | CN | STRATHROY |  | 58.9 |
 | NYC | CSAO | MICHIGAN |  | 4.6 |
 | NYC | CN/CSAO | any |  | 1.0 |
 | CN | CN | GRIMSBY |  | 43.2 |
-| CN | CN | OAKVILLE |  | 8.4 |
-| CN | GO | any |  | 30.5 |
+| CN | CN | OAKVILLE |  | 8.9 |
+| CN | GO | any |  | 110.5 |
 | CN | CN | ROUSES POINT |  | 41.4 |
-| CN | CN | ST-HYACINTHE |  | 6.0 |
+| CN | CN | ST-HYACINTHE |  | 35.1 |
 | CN | CN | NEW WESTMINSTER |  | 13.1 |
-| CN | CN | YALE |  | 0.4 |
+| CN | CN | YALE |  | 115.8 |
 | CN | CN | BURRARD |  | 0.0 |
-| CN | CN | any | -73.6 44.9 -73.2 45.6 | 0.1 |
+| CN | CN | any | -73.6 44.9 -73.2 45.6 | 2.5 |
 | D&H | CPKC | any | -73.6 44.9 -73.2 45.1 | 1.0 |
-| CP | CPKC | any | -124 48.9 -122 49.5 | 1.4 |
+| CP | CPKC | any | -124 48.9 -122 49.5 | 23.1 |
 | CP | CPKC | any | -74 45 -73 46 | 0.0 |
+| CN | HBRY | any |  | 539.2 |
+| CN | VIA | any |  | 151.5 |
+| ACR | ACR | any |  | 3.9 |
+| CN | CN | any | -141 49 -52 72 | 3142.8 |
+| CN | CN | any | -80 45 -59 49 | 1481.1 |
+| CN | CN | any | -83.1 41.9 -74.3 45 | 541.9 |
+| CN | CN | any | -95 45 -80 49 | 366.1 |
+| CN | CN | any | -66.5 43.5 -59 45 | 30.6 |
+| TTR | CPKC/GO | any | -79.45 43.62 -79.33 43.67 | 2.5 |
+| CP | CPKC | any | -141 49 -52 72 | 131.4 |
+| CP | CPKC | any | -80 45 -59 49 | 0.0 |
+| CP | CPKC | any | -95 45 -80 49 | 288.6 |
+| CP | CPKC | any | -83.1 41.9 -74.3 45 | 28.4 |
+| CN | OSR | any |  | 0.0 |
+| CN | GO | any |  | 0.0 |
 
 ## Still unknown (owner, line, a point on it)
 
@@ -239,7 +258,7 @@ Nothing: every Amtrak segment has a flag.
 
 ## Stations
 
-544 stations are on the network. Not placed (no Amtrak track within 2 miles, or no coordinates):
+904 stations are on the network. Not placed (no Amtrak track within 2 miles, or no coordinates):
 
 - none
 - No coordinates in stations.csv or rules/extra_stations.csv: LAK/LKL

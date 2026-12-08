@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" role="img" aria-label="VIA Renaissance car (placeholder art)">
+  <rect x="8" y="32" width="324" height="60" rx="5" fill="#4d5359" stroke="#2f3439" stroke-width="2"/>
+  <rect x="8" y="76" width="324" height="6" fill="#f2c200"/>
+  <g fill="#cfd8de"><rect x="28" y="44" width="26" height="20" rx="2"/><rect x="66" y="44" width="26" height="20" rx="2"/><rect x="104" y="44" width="26" height="20" rx="2"/><rect x="142" y="44" width="26" height="20" rx="2"/><rect x="180" y="44" width="26" height="20" rx="2"/><rect x="218" y="44" width="26" height="20" rx="2"/><rect x="256" y="44" width="26" height="20" rx="2"/><rect x="294" y="44" width="20" height="20" rx="2"/></g>
+  <g fill="#3a3f45"><circle cx="50" cy="102" r="9"/><circle cx="74" cy="102" r="9"/><circle cx="266" cy="102" r="9"/><circle cx="290" cy="102" r="9"/></g>
+</svg>

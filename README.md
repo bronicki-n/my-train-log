@@ -1,6 +1,6 @@
 # My Train Log
 
-A log of real Amtrak rides: each leg, who was aboard, the car and room, and the railroads under the wheels, on a map
+A log of real Amtrak and VIA Rail rides: each leg, who was aboard, the car and room, and the railroads under the wheels, on a map
 you can colour by month, today's track owner, fallen flag (the railroad that owned the line around 1950) or train.
 
 The site is the repository itself, served by GitHub Pages: `https://bronicki-n.github.io/my-train-log/`.
@@ -13,7 +13,10 @@ The site is the repository itself, served by GitHub Pages: `https://bronicki-n.g
   room or seat. Tick "It ran off its normal route" for a detour and give the stations it went by.
 - The **map** draws every leg over the Amtrak network. Tap a line to see its subdivision, owner, fallen flag and the
   legs that used it. Tap a legend row to hide that colour.
-- **Stats**, **Travelers** and **Equipment** filter by traveler and year.
+- **Stats**, **Travelers** and **Equipment** filter by traveler, year and railway.
+- VIA Rail trains are typed as `VIA 1`, `VIA 14`... (or by name: The Canadian, The Ocean), so they never clash with
+  Amtrak's numbers. Stations shared by both railways are one station that answers to both codes (Toronto is `TWO`
+  or `TRTO`).
 - **Settings** holds the GitHub token that lets this browser save. Without one the site is read-only; edits made
   without a token wait on that device until one is added.
 
@@ -38,6 +41,8 @@ typed into.
 | `rules/flag_rules.csv` | Big-box fallen-flag rules (owner + subdivision + optional box). |
 | `rules/extra_stations.csv` | Station coordinates Log Studio's station list lacks. |
 | `rules/extra_trains.csv` | Trains missing from Log Studio's timetable file (the Gold Runner, which Amtrak publishes in a separate feed): number, name, stops in order. |
+| `rules/via_stations.csv`, `rules/via_trains.csv` | VIA Rail's stations and trains, made from VIA's timetable feed by `tools/import_via.py`. |
+| `rules/hop_steer.csv` | Keeps a station-to-station hop off one railroad's track (the Canadian's directional running in the Fraser and Thompson canyons: westbound on CN, eastbound on CP). |
 | `rules/extra_track.csv` | Track to add beyond today's Amtrak routes (for detours or old routes). |
 | `art/` | One picture per car family: `superliner.svg`, `viewliner.svg`, `amfleet.svg`. Replace them with your own art (keep the names, or point `art` in `equipment_types.csv` at a PNG). |
 | `app/`, `index.html`, `vendor/` | The site: plain JavaScript modules, Leaflet 1.9.4, Public Sans and Barlow Condensed (all served from here; nothing loads from elsewhere except the optional OpenStreetMap background). |
@@ -58,6 +63,17 @@ python3 tools/build_network.py --studio "/Users/nadav/Desktop/Eclipse/The Log"
 ```
 
 Then commit `network/`. Python 3.9+ and nothing else.
+
+When VIA changes its timetable, refresh its trains first (both files are public downloads):
+
+```
+curl -o viarail.zip https://www.viarail.ca/sites/all/files/gtfs/viarail.zip
+curl -o admin1.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_1_states_provinces.geojson
+python3 tools/import_via.py viarail.zip --provinces admin1.geojson
+```
+
+VIA trains are routed preferring track NARN marks for VIA. Each segment records which railway uses it, so the app
+can say how much of Amtrak's network and of VIA's you have ridden.
 
 A rule in `rules/flag_rules.csv`:
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" role="img" aria-label="VIA LRC car (placeholder art)">
+  <path d="M10 48 Q14 32 40 32 H300 Q326 32 330 48 V90 H10 Z" fill="#eef0f1" stroke="#6b737b" stroke-width="2"/>
+  <rect x="10" y="72" width="320" height="6" fill="#1d3f8f"/><rect x="10" y="78" width="320" height="4" fill="#f2c200"/>
+  <g fill="#2f3b47"><rect x="30" y="46" width="280" height="16" rx="5"/></g>
+  <g fill="#3a3f45"><circle cx="52" cy="102" r="9"/><circle cx="76" cy="102" r="9"/><circle cx="264" cy="102" r="9"/><circle cx="288" cy="102" r="9"/></g>
+</svg>

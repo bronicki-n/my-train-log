@@ -1,13 +1,26 @@
-code,label,family,kind,generation,art,accommodations
-SL-SLP,Superliner sleeper,Superliner,Sleeper,,art/superliner.svg,Roomette|Bedroom|Family Bedroom|Accessible Bedroom
-SL-DLX,Superliner deluxe sleeper,Superliner,Sleeper,II,art/superliner.svg,Bedroom|Family Bedroom|Accessible Bedroom
-SL-TRN,Superliner transition sleeper,Superliner,Sleeper,II,art/superliner.svg,Roomette
-SL-COA,Superliner coach,Superliner,Coach,,art/superliner.svg,Coach seat|Accessible coach seat
-SL-CBG,Superliner coach-baggage,Superliner,Coach,I,art/superliner.svg,Coach seat|Accessible coach seat
-SL-LNG,Superliner Sightseer lounge,Superliner,Lounge,,art/superliner.svg,
-SL-DIN,Superliner diner,Superliner,Diner,,art/superliner.svg,
-VL-SLP,Viewliner sleeper,Viewliner,Sleeper,,art/viewliner.svg,Roomette|Bedroom|Accessible Bedroom
-VL-DIN,Viewliner diner,Viewliner,Diner,II,art/viewliner.svg,
-AF-COA,Amfleet coach,Amfleet,Coach,,art/amfleet.svg,Coach seat|Accessible coach seat
-AF-BUS,Amfleet business class,Amfleet,Coach,,art/amfleet.svg,Business seat
-AF-CAF,Amfleet cafe,Amfleet,Lounge,,art/amfleet.svg,
+code,label,family,kind,generation,art,accommodations,operator,series_choices
+SL-SLP,Superliner sleeper,Superliner,Sleeper,,art/superliner.svg,Roomette|Bedroom|Family Bedroom|Accessible Bedroom,Amtrak,I|II
+SL-DLX,Superliner deluxe sleeper,Superliner,Sleeper,II,art/superliner.svg,Bedroom|Family Bedroom|Accessible Bedroom,Amtrak,I|II
+SL-TRN,Superliner transition sleeper,Superliner,Sleeper,II,art/superliner.svg,Roomette,Amtrak,I|II
+SL-COA,Superliner coach,Superliner,Coach,,art/superliner.svg,Coach seat|Accessible coach seat,Amtrak,I|II
+SL-CBG,Superliner coach-baggage,Superliner,Coach,I,art/superliner.svg,Coach seat|Accessible coach seat,Amtrak,I|II
+SL-LNG,Superliner Sightseer lounge,Superliner,Lounge,,art/superliner.svg,,Amtrak,I|II
+SL-DIN,Superliner diner,Superliner,Diner,,art/superliner.svg,,Amtrak,I|II
+VL-SLP,Viewliner sleeper,Viewliner,Sleeper,,art/viewliner.svg,Roomette|Bedroom|Accessible Bedroom,Amtrak,I|II
+VL-DIN,Viewliner diner,Viewliner,Diner,II,art/viewliner.svg,,Amtrak,I|II
+AF-COA,Amfleet coach,Amfleet,Coach,,art/amfleet.svg,Coach seat|Accessible coach seat,Amtrak,I|II
+AF-BUS,Amfleet business class,Amfleet,Coach,,art/amfleet.svg,Business seat,Amtrak,I|II
+AF-CAF,Amfleet cafe,Amfleet,Lounge,,art/amfleet.svg,,Amtrak,I|II
+VB-COA,Budd coach (Economy),VIA stainless (Budd),Coach,,art/budd-via.svg,Economy seat,VIA,
+VB-CCO,Corridor HEP coach,VIA stainless (Budd),Coach,,art/budd-via.svg,Economy seat|Business seat,VIA,
+VB-MAN,Manor sleeper,VIA stainless (Budd),Sleeper,,art/budd-via.svg,Upper berth|Lower berth|Cabin for 1|Cabin for 2|Cabin for 3,VIA,
+VB-CHA,Château sleeper,VIA stainless (Budd),Sleeper,,art/budd-via.svg,Upper berth|Lower berth|Cabin for 1|Cabin for 2|Cabin for 3|Prestige cabin,VIA,
+VB-PRK,Park car,VIA stainless (Budd),Sleeper,,art/budd-via.svg,Cabin for 2|Cabin for 3|Prestige cabin,VIA,
+VB-SKY,Skyline dome,VIA stainless (Budd),Lounge,,art/budd-via.svg,,VIA,
+VB-DIN,Budd dining car,VIA stainless (Budd),Diner,,art/budd-via.svg,,VIA,
+VEN-ECO,Venture coach (Economy),Venture,Coach,,art/venture.svg,Economy seat|Accessible seat,VIA,
+VEN-BUS,Venture business class,Venture,Coach,,art/venture.svg,Business seat,VIA,
+LRC-ECO,LRC coach (Economy),LRC,Coach,,art/lrc.svg,Economy seat,VIA,
+LRC-BUS,LRC business class,LRC,Coach,,art/lrc.svg,Business seat,VIA,
+REN-SLP,Renaissance sleeper,Renaissance,Sleeper,,art/renaissance.svg,Cabin for 1|Cabin for 2,VIA,
+REN-COA,Renaissance coach,Renaissance,Coach,,art/renaissance.svg,Economy seat,VIA,

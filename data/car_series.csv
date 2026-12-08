@@ -15,3 +15,10 @@ first,last,type,generation,note
 62500,62524,VL-SLP,II,Viewliner II sleeper
 68000,68024,VL-DIN,II,Viewliner II diner
 25000,25124,AF-COA,II,Amfleet II coach
+4100,4125,VB-CCO,,VIA Corridor HEP coach (ex-Amtrak Budd)
+8100,8147,VB-COA,,VIA Budd long-distance coach
+8201,8229,VB-CHA,,VIA Château sleeper
+8301,8342,VB-MAN,,VIA Manor sleeper
+8401,8418,VB-DIN,,VIA Budd dining car
+8500,8517,VB-SKY,,VIA Skyline dome
+8702,8718,VB-PRK,,VIA Park car

@@ -132,7 +132,7 @@ export function applyOps(log, ops, renumber = false) {
 function describe(ops) {
   if (ops.length === 1) {
     const o = ops[0];
-    if (o.kind === 'leg') return `${o.id.startsWith('new-') ? 'Add' : 'Edit'} leg: ${o.leg.date} No. ${o.leg.train} ${o.leg.from}-${o.leg.to}`;
+    if (o.kind === 'leg') return `${o.id.startsWith('new-') ? 'Add' : 'Edit'} leg: ${o.leg.date} ${/^VIA/.test(o.leg.train) ? o.leg.train : 'No. ' + o.leg.train} ${o.leg.from}-${o.leg.to}`;
     if (o.kind === 'delleg') return `Delete leg ${o.id}`;
     if (o.kind === 'traveler') return `Save traveler ${o.row.name}`;
     if (o.kind === 'deltraveler') return `Remove traveler ${o.id}`;

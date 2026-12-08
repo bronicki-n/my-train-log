@@ -91,6 +91,8 @@ button { cursor: pointer; }
 .leg:hover { background: #eef2f6; }
 .num { font: 700 32px/1 var(--num); color: var(--ink); text-align: right; letter-spacing: -.01em; padding-top: 1px; font-variant-numeric: tabular-nums; }
 .num.big { font-size: 64px; min-width: 70px; }
+.num .op { display: block; font: 600 11px/1 var(--text); letter-spacing: .02em; color: #8a6d10; margin-bottom: 2px; }
+.num.big .op { font-size: 14px; }
 .leg .body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .line1 { display: flex; justify-content: space-between; gap: 8px; }
 .tname { font-weight: 600; }

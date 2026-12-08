@@ -154,7 +154,7 @@ L&N,CSXT,NO&M,,sure,,New Orleans - Mobile
 GTW,CN,FLINT,,sure,,Battle Creek - Flint - Port Huron (Blue Water)
 GTW,CN,HOLLY,,sure,,Detroit - Pontiac
 GTW,CN,SHORE LINE,,likely,,Detroit
-GTW,CN,STRATHROY,,likely,,Port Huron
+CN,CN,STRATHROY,,sure,,Sarnia - London ON (Grand Trunk main line; CN in Canada)
 NYC,CSAO,MICHIGAN,,sure,,Detroit - Dearborn (Michigan Central)
 NYC,CN/CSAO,,,likely,,Detroit
 # ---- Canada,,,,,,
@@ -170,3 +170,19 @@ CN,CN,,-73.6 44.9 -73.2 45.6,likely,,Rouses Point - Lacolle
 D&H,CPKC,,-73.6 44.9 -73.2 45.1,likely,,Rouses Point border crossing (Napierville Junction Railway)
 CP,CPKC,,-124 48.9 -122 49.5,likely,,Vancouver BC
 CP,CPKC,,-74 45 -73 46,likely,,Montreal area
+# ---- VIA Rail in Canada (flags as of about 1950: nearly all Canadian National or Canadian Pacific),,,,,,
+CN,HBRY,,,sure,,Hudson Bay Railway (The Pas - Churchill): built for the Canadian government and run by CN
+CN,VIA,,,likely,,VIA's own subdivisions (Alexandria / Smiths Falls / Brockville / Chatham): built or run by CN
+ACR,ACR,,,sure,,Algoma Central
+CN,CN,,-141 49 -52 72,sure,,CN north of the 49th parallel (the Canadian / Prince Rupert / Churchill / Abitibi / Saguenay)
+CN,CN,,-80 45 -59 49,sure,,CN in Quebec and the Maritimes (the Ocean / Corridor)
+CN,CN,,-83.1 41.9 -74.3 45,likely,,CN in southern Ontario (Corridor) - US pieces are named above
+CN,CN,,-95 45 -80 49,sure,,CN in northern Ontario south of the 49th (Capreol / Sudbury / Parry Sound)
+CN,CN,,-66.5 43.5 -59 45,sure,,CN around Halifax
+TTR,CPKC/GO,,-79.45 43.62 -79.33 43.67,likely,,Toronto Union Station approaches (Toronto Terminals Railway: CN and CP)
+CP,CPKC,,-141 49 -52 72,sure,,CP north of the 49th parallel (Sudbury - White River)
+CP,CPKC,,-80 45 -59 49,likely,,CP in Quebec and eastern Ontario
+CP,CPKC,,-95 45 -80 49,sure,,CP in northern Ontario south of the 49th (Sudbury - White River)
+CP,CPKC,,-83.1 41.9 -74.3 45,likely,,CP in southern Ontario
+CN,OSR,,,likely,,Ontario Southland (ex-CN branch)
+CN,GO,,,likely,,GO Transit (Metrolinx) track used by VIA

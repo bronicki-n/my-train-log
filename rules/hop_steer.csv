@@ -1,0 +1,9 @@
+hop,avoid,box,note
+# Steer one station-to-station hop away from a railroad's track (owner as NARN keys it), optionally only inside a box.,,,
+# Fraser and Thompson canyons: directional running from Basque to Mission - westbound on CN, eastbound on CP.,,,
+ASHN-BBAR,CPKC,,Westbound Canadian (VIA 1) runs on CN through the canyons
+BBAR-HOPE,CPKC,,Westbound on CN
+HOPE-CHIL,CPKC,,Westbound on CN
+NBND-ASHN,CN,-121.5 49.8 -121.2 50.62,Eastbound Canadian (VIA 2) runs on CP as far as Basque
+KATZ-NBND,CN,,Eastbound on CP
+AGAS-KATZ,CN,,Eastbound on CP

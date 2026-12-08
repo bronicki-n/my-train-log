@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build My Train Log's Amtrak network from Log Studio's track data.
+"""Build My Train Log's Amtrak and VIA Rail network from Log Studio's track data.
 
     python3 tools/build_network.py --studio "/path/to/The Log"
 
@@ -173,6 +173,21 @@ def main():
         stations[r['code']] = {'code': r['code'], 'name': r['station'], 'city': r['city'], 'state': r['state'],
                                'lat': float(r['lat']), 'lon': float(r['lon'])}
 
+    # VIA stations: one station per place, so a VIA stop within a mile of an Amtrak station takes the Amtrak code
+    # and its VIA code becomes an alias (Toronto: TWO, also TRTO)
+    alias = {}
+    for r in read_rows(os.path.join(out, 'rules', 'via_stations.csv')):
+        lat, lon = float(r['lat']), float(r['lon'])
+        near = min(((hav(lon, lat, st['lon'], st['lat']), c) for c, st in stations.items()
+                    if not st.get('via_only')), default=(99, None))
+        if near[0] <= 1.0:
+            alias[r['code']] = near[1]
+            stations[near[1]].setdefault('aliases', []).append(r['code'])
+        else:
+            stations[r['code']] = {'code': r['code'], 'name': r['station'], 'city': r['city'], 'state': r['state'],
+                                   'lat': lat, 'lon': lon, 'via_only': True}
+    print('VIA stations: %d shared with Amtrak, %d VIA only' % (len(alias), sum(1 for s in stations.values() if s.get('via_only'))))
+
     # ---- trains (no Thruway buses: Nos. 3000 and up)
     stops = json.load(open(os.path.join(studio, 'map_data', 'train_stops.json')))
     trains = {}
@@ -202,18 +217,72 @@ def main():
             tr['name'] = r['name'].strip()
         if seq not in tr['p']:
             tr['p'].append(seq)
+    for r in read_rows(os.path.join(out, 'rules', 'via_trains.csv')):
+        seq = [alias.get(c, c) for c in (r.get('stops') or '').split()]
+        seq = [c for c in seq if c in stations]
+        if len(seq) < 2:
+            continue
+        tr = trains.setdefault(r['train'].strip(), {'name': r['name'].strip(), 'p': [], 'op': 'VIA'})
+        if seq not in tr['p']:
+            tr['p'].append(seq)
     print('trains: %d (stops dropped, no coordinates: %s)' % (len(trains), dict(dropped)))
 
     # ---- route every hop between consecutive stops
     w = net.weights(True, {'AMTK'})
+    # VIA: track marked for VIA (NARN PASSNGR V) or Amtrak counts as passenger track
+    w_via = []
+    for at in net.attrs:
+        f = 1.0
+        if at[0] in ('X', 'F'):
+            f *= 6
+        elif at[0] in ('Y', 'I', 'S'):
+            f *= 1.3 if at[1] in ('V', 'A', 'B') else 4
+        if at[1] not in ('V', 'A', 'B'):
+            f *= 2.5
+        w_via.append(f)
+
+    def via_snap(lon, lat):
+        best = None
+        cx, cy = int(lon // net.cell), int(lat // net.cell)
+        for rr in range(0, 6):
+            for i in range(cx - rr, cx + rr + 1):
+                for j in range(cy - rr, cy + rr + 1):
+                    if max(abs(i - cx), abs(j - cy)) != rr:
+                        continue
+                    for e, k in net.grid.get((i, j), ()):
+                        x, y = net.gxy[2 * k] / net.q, net.gxy[2 * k + 1] / net.q
+                        d = hav(lon, lat, x, y) + (0 if net.attrs[net.eat[e]][1] in ('V', 'A', 'B') else 1.5)
+                        if best is None or d < best[0]:
+                            best = (d, e, k)
+            if best is not None and best[0] < (rr - 1) * net.cell * 50:
+                break
+        if best is None:
+            return None
+        _, e, k = best
+        g = net.geom(e)
+        seg = [hav(*g[i], *g[i + 1]) for i in range(len(g) - 1)]
+        tot = sum(seg) or 1.0
+        kl = k - net.goff[e]
+        return e, sum(seg[:kl]) / tot, kl, hav(lon, lat, *g[kl])
+
     snaps = {}
     pairs = set()
+    pair_ops = defaultdict(set)
+    code_ops = defaultdict(set)
     for t in trains.values():
+        op = t.get('op', 'Amtrak')
         for s in t['p']:
             pairs.update(zip(s, s[1:]))
+            for pr in zip(s, s[1:]):
+                pair_ops[pr].add(op)
+            for c in s:
+                code_ops[c].add(op)
     used_codes = sorted({c for p in pairs for c in p})
     for c in used_codes:
-        snaps[c] = net.snap(stations[c]['lon'], stations[c]['lat'], True)
+        if code_ops[c] == {'VIA'}:
+            snaps[c] = via_snap(stations[c]['lon'], stations[c]['lat'])
+        else:
+            snaps[c] = net.snap(stations[c]['lon'], stations[c]['lat'], True)
     trav = {}            # (a, b) -> [(edge, i0, i1)]
     problems = []
 
@@ -228,12 +297,33 @@ def main():
                 return i0, i0 - n + 1
         return None
 
+    steer = defaultdict(list)       # hop -> [(owner key to avoid, box)]
+    for r in read_rows(os.path.join(out, 'rules', 'hop_steer.csv')):
+        if r.get('hop') and r.get('avoid'):
+            steer[r['hop'].strip().upper()].append(('/'.join(sorted(x for x in r['avoid'].split('/') if x)), parse_box(r.get('box'))))
+
+    def emul_for(rules):
+        if not rules:
+            return None
+        out_ = {}
+        for e in range(len(net.eu)):
+            at = net.attrs[net.eat[e]]
+            k = '/'.join(sorted(at[3] if len(at) > 3 and at[3] else at[2]))
+            for ok, box in rules:
+                if k == ok:
+                    if box:
+                        g = net.geom(e)
+                        if not in_box(box, g[len(g) // 2]):
+                            continue
+                    out_[e] = 8.0
+        return out_
+
     for a, b in sorted(pairs):
         sa, sb = snaps.get(a), snaps.get(b)
         if sa is None or sb is None:
             problems.append('%s-%s: a station is not near any track' % (a, b))
             continue
-        res = net.path(sa, sb, w, with_edges=True)
+        res = net.path(sa, sb, w if 'Amtrak' in pair_ops[(a, b)] else w_via, emul_for(steer.get('%s-%s' % (a, b))), with_edges=True)
         if res is None:
             problems.append('%s-%s: no path' % (a, b))
             continue
@@ -334,11 +424,15 @@ def main():
         return [~s for s in reversed(ids)]
 
     hops = {}
+    seg_ops = defaultdict(int)
     for (a, b), steps in trav.items():
         run = []
         for e, i0, i1 in steps:
             run.extend(seg_run(e, i0, i1))
         hops['%s-%s' % (a, b)] = run
+        bits = (1 if 'Amtrak' in pair_ops[(a, b)] else 0) | (2 if 'VIA' in pair_ops[(a, b)] else 0)
+        for sv in run:
+            seg_ops[sv if sv >= 0 else ~sv] |= bits
 
     # ---- flags: Log Studio rules, then big-box rules, then inference
     rules = []
@@ -423,10 +517,10 @@ def main():
     li = {o: i for i, o in enumerate(lines)}
     fi = {o: i for i, o in enumerate(flags)}
     rows = []
-    for s in segs:
+    for k, s in enumerate(segs):
         pts = simplify(s['pts'], args.tol)
         rows.append([encode(pts), round(s['miles'], 3), oi[s['owner']], li[s['line']], fi[s['flag']],
-                     certs.index(s['cert']), srcs.index(s['src']), s['a'], s['b']])
+                     certs.index(s['cert']), srcs.index(s['src']), s['a'], s['b'], seg_ops.get(k, 0)])
     station_node = {}
     for c, (e, k) in placed.items():
         g_last = net.goff[e + 1] - net.goff[e] - 1
@@ -442,12 +536,19 @@ def main():
             'source': 'NARN rail network (USDOT/FRA, public domain) via Log Studio; Amtrak GTFS stopping patterns',
             'flag_basis': 'fallen flags as of about 1950'}
     seg_doc = {'meta': meta, 'owners': owners, 'lines': lines, 'flags': flags, 'certainty': certs, 'sources': srcs,
-               'columns': ['polyline', 'miles', 'owner', 'line', 'flag', 'certainty', 'source', 'node_a', 'node_b'],
+               'columns': ['polyline', 'miles', 'owner', 'line', 'flag', 'certainty', 'source', 'node_a', 'node_b', 'operators (1 Amtrak, 2 VIA)'],
                'segments': rows, 'station_nodes': station_node}
     dump = lambda name, obj: json.dump(obj, open(os.path.join(out, 'network', name), 'w'), separators=(',', ':'))
     dump('segments.json', seg_doc)
     dump('hops.json', {'meta': meta, 'hops': hops})
-    st_out = [stations[c] for c in sorted(stations) if c in station_node]
+    st_out = []
+    for c in sorted(stations):
+        if c not in station_node:
+            continue
+        st = {k: v for k, v in stations[c].items() if k != 'via_only'}
+        ops = code_ops.get(c) or ({'VIA'} if stations[c].get('via_only') else {'Amtrak'})
+        st['ops'] = (1 if 'Amtrak' in ops else 0) | (2 if 'VIA' in ops else 0)
+        st_out.append(st)
     dump('stations.json', {'meta': meta, 'stations': st_out})
     dump('trains.json', {'meta': meta, 'trains': trains})
 
@@ -463,10 +564,10 @@ def main():
     extra_names = {'T&P': 'Texas & Pacific', 'SP&S': 'Spokane, Portland & Seattle', 'FW&D': 'Fort Worth & Denver City',
                    'JT': 'Jacksonville Terminal', 'TRRA': 'Terminal Railroad Association of St. Louis',
                    'NOPB': 'New Orleans Public Belt', 'KCT': 'Kansas City Terminal', 'GM&O': 'Gulf, Mobile & Ohio',
-                   'WP': 'Western Pacific'}
+                   'WP': 'Western Pacific', 'ACR': 'Algoma Central', 'TTR': 'Toronto Terminals Railway'}
     extra_legend = {'T&P': 'Texas & Pacific', 'SP&S': 'SP&S', 'FW&D': 'Fort Worth & Denver', 'GM&O': 'GM&O',
                     'JT': 'Jacksonville Terminal', 'TRRA': 'TRRA', 'NOPB': 'Public Belt',
-                    'WP': 'Western Pacific'}
+                    'WP': 'Western Pacific', 'ACR': 'Algoma Central', 'TTR': 'Toronto Terminals Railway'}
     fcodes = [k for k, _ in flag_miles.most_common() if k]
     fcol = lm.flag_colours(fcodes)
     fixed_more = {'SP': '#B5651D', 'ATSF': '#C8102E', 'MP': '#1F4E9C', 'IC': '#2E8B57', 'SAL': '#3F8F3F',
@@ -525,6 +626,9 @@ def main():
     for c in certs:
         if by_cert[c]:
             rep.append('| %s | %.0f | %.1f%% |' % (c, by_cert[c], 100 * by_cert[c] / tot))
+    am = sum(s['miles'] for k, s in enumerate(segs) if seg_ops.get(k, 0) & 1)
+    vm = sum(s['miles'] for k, s in enumerate(segs) if seg_ops.get(k, 0) & 2)
+    rep += ['', 'Amtrak uses %.0f miles of it, VIA Rail %.0f.' % (am, vm)]
     rep += ['', '| Where the flag came from | Miles |', '|---|---:|']
     for k, v in by_src.most_common():
         rep.append('| %s | %.0f |' % ({'studio': "Log Studio's rules", 'studio-inferred': "Log Studio's inference (links, yards)",

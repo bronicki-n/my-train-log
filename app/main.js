@@ -8,13 +8,19 @@ import * as gh from './github.js';
 const $ = (sel, el = document) => el.querySelector(sel);
 const h = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtMi = m => Math.round(m).toLocaleString('en-US');
+const isVia = t => /^VIA\b/i.test(String(t || ''));
+const opOf = t => (isVia(t) ? 'VIA' : 'Amtrak');
+const numOf = t => String(t || '').replace(/^VIA\s*/i, '');
+const trainLabel = t => (isVia(t) ? String(t) : `No. ${t}`);
+const OP_NAME = { Amtrak: 'Amtrak', VIA: 'VIA Rail' };
+const numHtml = (t, cls = 'num') => `<span class="${cls}">${isVia(t) ? '<span class="op">VIA</span>' : ''}${h(numOf(t) || '—')}</span>`;
 const pref = (k, d) => { try { const v = localStorage.getItem('mtl.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 const setPref = (k, v) => { try { localStorage.setItem('mtl.' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } };
 
 const S = {
   view: 'log', sel: null, edit: null, travEdit: null,
   mode: pref('mode', 'month'), tiles: pref('tiles', false), network: pref('network', true),
-  filter: { traveler: '', year: '' }, status: '', statusKind: '', confirmDelete: null,
+  filter: { traveler: '', year: '', op: '' }, status: '', statusKind: '', confirmDelete: null,
 };
 
 // ------------------------------------------------------------------ loading
@@ -30,6 +36,7 @@ async function boot() {
     S.types = store.parseCSV(types);
     S.series = store.parseCSV(series).map(r => ({ ...r, first: +r.first, last: +r.last }));
     S.networkMiles = S.net.segs.reduce((t, s) => t + s.mi, 0);
+    S.netMiles = { 1: S.net.networkMiles(1), 2: S.net.networkMiles(2) };
     document.title = S.cfg.title || 'My Train Log';
     $('#title').textContent = S.cfg.title || 'My Train Log';
     S.map = new TrainMap($('#map'), S.net, { onPick: pickSegment });
@@ -58,14 +65,15 @@ function recompute() {
   const ridersBy = {};
   for (const r of log.riders) (ridersBy[r.leg_id] = ridersBy[r.leg_id] || []).push(r);
   S.items = log.legs.map(leg => ({
-    leg, riders: ridersBy[leg.leg_id] || [], route: S.net.route(leg),
-    trainName: S.net.trainName(leg.train) || (/^\d+$/.test(leg.train) ? `No. ${leg.train}` : (leg.train || 'Unknown train')),
+    leg, riders: ridersBy[leg.leg_id] || [], route: S.net.route(leg), op: opOf(leg.train),
+    trainName: S.net.trainName(leg.train) || (isVia(leg.train) || /^\d+$/.test(leg.train) ? trainLabel(leg.train) : (leg.train || 'Unknown train')),
   }));
   S.years = [...new Set(S.items.map(it => (it.leg.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
 }
 
 function shown() {
   return S.items.filter(it => (!S.filter.year || (it.leg.date || '').startsWith(S.filter.year))
+    && (!S.filter.op || it.op === S.filter.op)
     && (!S.filter.traveler || it.riders.some(r => r.traveler === S.filter.traveler)));
 }
 
@@ -114,14 +122,28 @@ function filtersHtml() {
   return `<div class="filters">
     <label>Who <select data-filter="traveler"><option value="">Everyone</option>${tv}</select></label>
     <label>Year <select data-filter="year"><option value="">All years</option>${yr}</select></label>
+    <label>Railway <select data-filter="op"><option value="">Both</option>${['Amtrak', 'VIA'].map(o => `<option value="${o}" ${S.filter.op === o ? 'selected' : ''}>${OP_NAME[o]}</option>`).join('')}</select></label>
   </div>`;
 }
 
-function uniqueMiles(items) {
+function uniqueMiles(items, bit = 0) {
   const seen = new Set();
   let mi = 0;
-  for (const it of items) for (const sv of it.route.segs) { const i = sv < 0 ? ~sv : sv; if (!seen.has(i)) { seen.add(i); mi += S.net.segs[i].mi; } }
+  for (const it of items) for (const sv of it.route.segs) {
+    const i = sv < 0 ? ~sv : sv;
+    if (!seen.has(i) && (!bit || S.net.segs[i].ops & bit)) { seen.add(i); mi += S.net.segs[i].mi; }
+  }
   return mi;
+}
+
+/** "12.3% of Amtrak's network, 4.5% of VIA Rail's" for the railways these legs rode. */
+function shareText(items) {
+  const parts = [];
+  for (const [op, bit] of [['Amtrak', 1], ['VIA', 2]]) {
+    if (!items.some(it => it.op === op)) continue;
+    parts.push(`${(100 * uniqueMiles(items, bit) / S.netMiles[bit]).toFixed(1)}% of ${OP_NAME[op]}'s network`);
+  }
+  return parts.join(', ');
 }
 
 function viewLog() {
@@ -145,7 +167,7 @@ function viewLog() {
   }
   return `<div class="view-head">
       <div class="tally"><span class="big">${fmtMi(total)}</span> miles on ${items.length} leg${items.length === 1 ? '' : 's'}
-        <span class="sub">${fmtMi(uniq)} miles of different track, ${(100 * uniq / S.networkMiles).toFixed(1)}% of Amtrak's network</span></div>
+        <span class="sub">${fmtMi(uniq)} miles of different track${items.length ? `: ${shareText(items)}` : ''}</span></div>
       <button class="primary" data-act="new">Log a leg</button>
     </div>
     ${filtersHtml()}${body}`;
@@ -156,7 +178,7 @@ function legCard(it) {
   const who = it.riders.map(r => S.travelers[r.traveler]).filter(Boolean);
   const cars = [...new Set(it.riders.map(r => r.car_type).filter(Boolean))].map(c => typeOf(c)).filter(Boolean);
   return `<button class="leg" data-act="open" data-id="${h(l.leg_id)}">
-    <span class="num" aria-label="Train number">${h(l.train || '—')}</span>
+    ${numHtml(l.train)}
     <span class="body">
       <span class="line1"><span class="tname">${h(it.trainName)}</span><span class="date">${h(fmtDate(l.date))}</span></span>
       <span class="line2">${h(S.net.stationLabel(l.from))} to ${h(S.net.stationLabel(l.to))}<span class="mi">${fmtMi(it.route.miles)} mi</span></span>
@@ -199,7 +221,7 @@ function viewLeg() {
     ? `<button class="danger" data-act="delete-yes" data-id="${h(l.leg_id)}">Delete this leg for good</button><button data-act="delete-no">Keep it</button>`
     : `<button class="ghost" data-act="delete" data-id="${h(l.leg_id)}">Delete</button>`;
   return `<button class="back" data-act="back">All legs</button>
-    <div class="leg-head"><span class="num big">${h(l.train || '—')}</span><div><h2>${h(it.trainName)}</h2><p>${h(fmtDate(l.date))}</p></div></div>
+    <div class="leg-head">${numHtml(l.train, 'num big')}<div><h2>${h(it.trainName)}</h2><p>${h(fmtDate(l.date))}</p></div></div>
     <p class="route-line">${h(S.net.stationName(l.from))} to ${h(S.net.stationName(l.to))}</p>
     <div class="facts"><div><span class="big">${fmtMi(r.miles)}</span> miles</div><div><span class="big">${bd.owners.filter(f => f[1] >= 0.5).length}</span> track owner${bd.owners.filter(f => f[1] >= 0.5).length === 1 ? '' : 's'}</div><div><span class="big">${bd.flags.filter(f => f[0] && f[1] >= 0.5).length}</span> fallen flag${bd.flags.filter(f => f[0] && f[1] >= 0.5).length === 1 ? '' : 's'}</div></div>
     ${l.via ? `<p class="note detour">Detour via ${h(parseVia(l.via).map(c => S.net.stationLabel(c)).join(', '))}${l.detour_note ? `: ${h(l.detour_note)}` : ''}</p>` : ''}
@@ -230,8 +252,8 @@ function stationOpt(code) { const s = S.net.stations[code]; return s ? `${code} 
 function resolveStation(text) {
   const t = String(text || '').trim();
   if (!t) return '';
-  const code = t.split(/[\s(]/)[0].toUpperCase();
-  if (S.net.stations[code]) return code;
+  const code = S.net.code(t.split(/[\s(]/)[0]);
+  if (code) return code;
   const low = t.toLowerCase();
   const all = Object.values(S.net.stations);
   const hit = all.find(s => `${s.city}, ${s.state}`.toLowerCase() === low) || all.find(s => s.city.toLowerCase() === low)
@@ -241,6 +263,8 @@ function resolveStation(text) {
 
 function resolveTrain(text, from, to) {
   const t = String(text || '').trim();
+  const v = /^via\s*(\d+)/i.exec(t);
+  if (v) return 'VIA ' + v[1];
   const m = /^(\d+)/.exec(t);
   if (m) return m[1];
   const name = Object.keys(S.net.trainNames).find(n => n.toLowerCase() === t.toLowerCase());
@@ -254,7 +278,7 @@ function resolveTrain(text, from, to) {
 
 function viewEditor() {
   const e = S.edit, l = e.leg;
-  const trains = Object.entries(S.net.trains).sort((a, b) => a[0] - b[0]).map(([n, t]) => `<option value="${h(n)} (${h(t.name || 'train')})">`).join('');
+  const trains = Object.entries(S.net.trains).sort((a, b) => (isVia(a[0]) - isVia(b[0])) || (numOf(a[0]) - numOf(b[0]))).map(([n, t]) => `<option value="${h(n)} (${h(t.name || 'train')})">`).join('');
   const stops = S.net.trainStops(l.train);
   const stList = (stops.length ? stops : Object.keys(S.net.stations).sort()).map(c => `<option value="${h(stationOpt(c))}">`).join('');
   const allSt = Object.keys(S.net.stations).sort().map(c => `<option value="${h(stationOpt(c))}">`).join('');
@@ -265,7 +289,7 @@ function viewEditor() {
     <form id="legform" autocomplete="off">
       <div class="grid2">
         <label>Date<input type="date" name="date" value="${h(l.date)}" required></label>
-        <label>Train<input name="train" list="dl-trains" value="${h(l.train ? `${l.train}${S.net.trainName(l.train) ? ` (${S.net.trainName(l.train)})` : ''}` : '')}" placeholder="Number or name, e.g. 5"></label>
+        <label>Train<input name="train" list="dl-trains" value="${h(l.train ? `${l.train}${S.net.trainName(l.train) ? ` (${S.net.trainName(l.train)})` : ''}` : '')}" placeholder="Number or name, e.g. 5 or VIA 1"></label>
       </div>
       <div class="grid2">
         <label>Got on at<input name="from" list="dl-stops" value="${h(l.from ? stationOpt(l.from) : '')}" placeholder="Code or city, e.g. CHI"></label>
@@ -290,8 +314,13 @@ function viewEditor() {
 function ridersHtml() {
   const e = S.edit;
   if (!e.riders.length) return '';
+  const op = opOf(e.leg.train);
+  const fit = t => !t.operator || t.operator === op;
   const fams = [...new Set(S.types.map(t => t.family))];
-  const typeOpts = sel => `<option value="">Car type</option>` + fams.map(f => `<optgroup label="${h(f)}">${S.types.filter(t => t.family === f).map(t => `<option value="${h(t.code)}" ${sel === t.code ? 'selected' : ''}>${h(t.label)}</option>`).join('')}</optgroup>`).join('');
+  const typeOpts = sel => `<option value="">Car type</option>` + fams.map(f => {
+    const ts = S.types.filter(t => t.family === f && (fit(t) || t.code === sel));
+    return ts.length ? `<optgroup label="${h(f)}">${ts.map(t => `<option value="${h(t.code)}" ${sel === t.code ? 'selected' : ''}>${h(t.label)}</option>`).join('')}</optgroup>` : '';
+  }).join('');
   const rows = e.riders.map((r, i) => {
     const t = S.travelers[r.traveler];
     const ty = typeOf(r.car_type);
@@ -301,7 +330,7 @@ function ridersHtml() {
     return `<div class="rider" data-i="${i}">
       <div class="rname">${ty ? `<img class="art" src="${h(ty.art)}" alt="">` : ''}<span class="chip" style="--c:${h((t || {}).colour || '#667')}">${h((t || {}).name || r.traveler)}</span></div>
       <label>Car<select data-r="car_type">${typeOpts(r.car_type)}</select></label>
-      <label>Series<select data-r="generation"><option value="">I or II?</option><option ${r.generation === 'I' ? 'selected' : ''}>I</option><option ${r.generation === 'II' ? 'selected' : ''}>II</option></select></label>
+      ${!ty || ty.series_choices ? `<label>Series<select data-r="generation"><option value="">${h(ty && ty.series_choices ? ty.series_choices.split('|').join(' or ') + '?' : 'I or II?')}</option>${(ty && ty.series_choices ? ty.series_choices.split('|') : ['I', 'II']).map(g => `<option ${r.generation === g ? 'selected' : ''}>${h(g)}</option>`).join('')}</select></label>` : '<span></span>'}
       <label>Car number<input data-r="car_number" value="${h(r.car_number)}" inputmode="numeric" placeholder="Optional"></label>
       <label>Accommodation<select data-r="accommodation">${accOpts}</select></label>
       <label>Room or seat no.<input data-r="room" value="${h(r.room)}" placeholder="e.g. 7"></label>
@@ -367,6 +396,7 @@ function afterEditorRender() {
       const stops = S.net.trainStops(S.edit.leg.train);
       $('#dl-stops').innerHTML = (stops.length ? stops : Object.keys(S.net.stations).sort()).map(c => `<option value="${h(stationOpt(c))}">`).join('');
       if (S.net.trainName(S.edit.leg.train)) t.value = `${S.edit.leg.train} (${S.net.trainName(S.edit.leg.train)})`;
+      $('#riders').innerHTML = ridersHtml();
     }
     if (t.name === 'from' || t.name === 'to') { const c = resolveStation(t.value); if (c) t.value = stationOpt(c); }
     editorPreview(true);
@@ -439,9 +469,10 @@ function viewStats() {
   const uniq = uniqueMiles(items);
   if (!items.length) return `<h2>Stats</h2>${filtersHtml()}<div class="empty"><p>Stats appear once there are legs in the log.</p></div>`;
   const add = (o, k, v) => { o[k] = (o[k] || 0) + v; };
-  const byYear = {}, byTrain = {}, byFlag = {}, byOwner = {}, byTrav = {}, byType = {}, acc = {}, stations = new Set();
+  const byOp = {}, byYear = {}, byTrain = {}, byFlag = {}, byOwner = {}, byTrav = {}, byType = {}, acc = {}, stations = new Set();
   for (const it of items) {
     add(byYear, (it.leg.date || '').slice(0, 4) || 'No date', it.route.miles);
+    add(byOp, it.op, it.route.miles);
     add(byTrain, it.trainName, it.route.miles);
     const bd = S.net.breakdown(it.route.segs);
     bd.flags.forEach(([k, v]) => add(byFlag, k, v));
@@ -462,7 +493,8 @@ function viewStats() {
       <div><span class="big">${stations.size}</span> stations</div>
       <div><span class="big">${flagsRidden}</span> fallen flags</div>
     </div>
-    <p class="sub">${fmtMi(uniq)} miles of different track: ${(100 * uniq / S.networkMiles).toFixed(1)}% of the ${fmtMi(S.networkMiles)} miles Amtrak runs over.</p>
+    <p class="sub">${fmtMi(uniq)} miles of different track: ${shareText(items)}.</p>
+    ${Object.keys(byOp).length > 1 ? `<h3>By railway</h3>${barRows(sort(byOp), total, k => (k === 'VIA' ? '#c9a227' : '#2457a6'), k => OP_NAME[k])}` : ''}
     <h3>By year</h3>${barRows(sort(byYear).sort((a, b) => b[0].localeCompare(a[0])), total, () => '#2457a6', k => k)}
     ${Object.keys(byTrav).length ? `<h3>By traveler</h3>${barRows(sort(byTrav), 0, k => (S.travelers[k] || {}).colour || '#667', k => (S.travelers[k] || {}).name || k)}` : ''}
     <h3>By train</h3>${barRows(sort(byTrain), total, k => trainCol[k], k => k)}
@@ -550,12 +582,12 @@ function viewSettings() {
     <label class="check"><input type="checkbox" data-setting="network" ${S.network ? 'checked' : ''}> Show all Amtrak track faintly</label>
     <label class="check"><input type="checkbox" data-setting="tiles" ${S.tiles ? 'checked' : ''}> Street map background (OpenStreetMap)</label>
     <h3>The network</h3>
-    <p class="sub">${fmtMi(S.networkMiles)} miles of Amtrak track in ${S.net.segs.length.toLocaleString()} segments, each with a locked owner and fallen flag (${h(m.flag_basis)}). Built ${h(m.built)} from Log Studio's track data. <a href="https://github.com/${h(S.cfg.repo)}/blob/${h(S.cfg.branch)}/network/coverage.md" target="_blank" rel="noopener">Coverage report</a></p>
+    <p class="sub">${fmtMi(S.networkMiles)} miles of track (Amtrak uses ${fmtMi(S.netMiles[1])}, VIA Rail ${fmtMi(S.netMiles[2])}) in ${S.net.segs.length.toLocaleString()} segments, each with a locked owner and fallen flag (${h(m.flag_basis)}). Built ${h(m.built)} from Log Studio's track data. <a href="https://github.com/${h(S.cfg.repo)}/blob/${h(S.cfg.branch)}/network/coverage.md" target="_blank" rel="noopener">Coverage report</a></p>
     <p class="sub">Reading the log from ${S.source === 'github' ? 'GitHub directly' : 'the published site'}.</p>`;
 }
 
 function opText(o) {
-  if (o.kind === 'leg') return `${o.id.startsWith('new-') ? 'New leg' : `Edit ${o.id}`}: ${o.leg.date}, No. ${o.leg.train}, ${o.leg.from} to ${o.leg.to}`;
+  if (o.kind === 'leg') return `${o.id.startsWith('new-') ? 'New leg' : `Edit ${o.id}`}: ${o.leg.date}, ${trainLabel(o.leg.train)}, ${o.leg.from} to ${o.leg.to}`;
   if (o.kind === 'delleg') return `Delete ${o.id}`;
   if (o.kind === 'traveler') return `Traveler: ${o.row.name}`;
   if (o.kind === 'deltraveler') return `Remove traveler ${o.id}`;
@@ -582,7 +614,7 @@ function pickSegment({ seg, legs, latlng }) {
     <div>Today: ${h(S.net.ownerName(seg.owner))}</div>
     <div>Fallen flag: ${h(S.net.flagName(seg.flag))} <span class="muted">(${h(seg.cert)})</span></div>
     <div class="muted">Ridden on ${its.length} leg${its.length === 1 ? '' : 's'}</div>
-    <ul>${its.slice(-6).reverse().map(it => `<li><a href="#" data-open-leg="${h(it.leg.leg_id)}">${h(it.leg.date)} · No. ${h(it.leg.train)} ${h(it.trainName)}</a></li>`).join('')}</ul></div>`;
+    <ul>${its.slice(-6).reverse().map(it => `<li><a href="#" data-open-leg="${h(it.leg.leg_id)}">${h(it.leg.date)}, ${h(trainLabel(it.leg.train))} ${h(it.trainName)}</a></li>`).join('')}</ul></div>`;
   S.map.popup(latlng, html);
 }
 

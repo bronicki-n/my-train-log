@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" role="img" aria-label="VIA Venture car (placeholder art)">
+  <path d="M8 40 Q8 30 18 30 H322 Q332 30 332 40 V92 H8 Z" fill="#e9ecee" stroke="#6b737b" stroke-width="2"/>
+  <rect x="8" y="78" width="324" height="8" fill="#1d3f8f"/><rect x="8" y="86" width="324" height="3" fill="#f2c200"/>
+  <g fill="#2f3b47"><rect x="26" y="44" width="60" height="22" rx="4"/><rect x="98" y="44" width="60" height="22" rx="4"/><rect x="170" y="44" width="60" height="22" rx="4"/><rect x="242" y="44" width="60" height="22" rx="4"/></g>
+  <g fill="#3a3f45"><circle cx="50" cy="102" r="9"/><circle cx="74" cy="102" r="9"/><circle cx="266" cy="102" r="9"/><circle cx="290" cy="102" r="9"/></g>
+</svg>
