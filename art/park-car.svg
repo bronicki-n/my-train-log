@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" role="img" aria-label="VIA Rail 1950s Budd Park dome observation sleeping car">
+  <defs>
+    <linearGradient id="pk-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f7f9"/>
+      <stop offset="14%" stop-color="#e1e6eb"/>
+      <stop offset="56%" stop-color="#d2d9df"/>
+      <stop offset="88%" stop-color="#bec7cf"/>
+      <stop offset="100%" stop-color="#a3adb7"/>
+    </linearGradient>
+    <linearGradient id="pk-roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e9eef1"/>
+      <stop offset="65%" stop-color="#c8d1d9"/>
+      <stop offset="100%" stop-color="#aeb8c1"/>
+    </linearGradient>
+    <linearGradient id="pk-dome-glass" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0%" stop-color="#22374a"/>
+      <stop offset="45%" stop-color="#2f4a63"/>
+      <stop offset="100%" stop-color="#192836"/>
+    </linearGradient>
+    <linearGradient id="pk-glass" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#192836"/>
+      <stop offset="55%" stop-color="#283d50"/>
+      <stop offset="100%" stop-color="#1c2d3d"/>
+    </linearGradient>
+    <!-- Main carbody + rounded Bullet Lounge observation tail (x=8..332, 85 ft scale) -->
+    <clipPath id="pk-clip">
+      <path d="M13 38 H312 Q325 38.5 329 49 Q332 58 332 72 V88 Q332 93.5 325 93.5 H254 L249 96.5 H139 L134 93.5 H10 Q8 93.5 8 92 V44 Q8 38.5 13 38 Z"/>
+    </clipPath>
+    <!-- Streamlined Budd Scenic Dome silhouette rising to 15'10" (y=26) -->
+    <clipPath id="pk-dome-clip">
+      <path d="M132 45 C140 32 147 26.5 159 26 H231 C243 26.5 250 32 258 45 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Front end diaphragm ONLY (Park car is the rear observation car of the train) -->
+  <rect x="4" y="44" width="5" height="49" rx="1.2" fill="#2c3640" stroke="#1d252d" stroke-width="0.9"/>
+
+  <!-- Front knuckle coupler and streamlined rear coupler pocket -->
+  <path d="M2 91 H8 V94 H2 Z" fill="#3a4550"/>
+  <path d="M328 91.2 H334.5 V93.8 H328 Z" fill="#3a4550"/>
+
+  <!-- Underbody equipment flanking the sunken under-dome lounge floor -->
+  <rect x="88" y="93" width="44" height="7" rx="1.2" fill="#36414c"/>
+  <rect x="94" y="94.5" width="24" height="4.5" rx="0.8" fill="#475461"/>
+  <rect x="148" y="96" width="90" height="4.5" rx="1" fill="#2c3640"/>
+
+  <!-- Budd 41-NDO-11 outside-swing-hanger trucks & wheels (top of rail y=110) -->
+  <g id="pk-trucks">
+    <g>
+      <circle cx="43" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="43" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="43" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <circle cx="71" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="71" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="71" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <path d="M34 96.5 H80 V101.2 H74 V104.8 H68 V101.2 H46 V104.8 H40 V101.2 H34 Z" fill="#36414c" stroke="#1f2730" stroke-width="0.9"/>
+      <rect x="51" y="97.8" width="12" height="7" rx="1" fill="#52606e"/>
+      <line x1="52.5" y1="100" x2="61.5" y2="100" stroke="#2a333c" stroke-width="0.9"/>
+      <line x1="52.5" y1="102.5" x2="61.5" y2="102.5" stroke="#2a333c" stroke-width="0.9"/>
+    </g>
+    <g>
+      <circle cx="269" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="269" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="269" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <circle cx="297" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="297" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="297" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <path d="M260 96.5 H306 V101.2 H300 V104.8 H294 V101.2 H272 V104.8 H266 V101.2 H260 Z" fill="#36414c" stroke="#1f2730" stroke-width="0.9"/>
+      <rect x="277" y="97.8" width="12" height="7" rx="1" fill="#52606e"/>
+      <line x1="278.5" y1="100" x2="287.5" y2="100" stroke="#2a333c" stroke-width="0.9"/>
+      <line x1="278.5" y1="102.5" x2="287.5" y2="102.5" stroke="#2a333c" stroke-width="0.9"/>
+    </g>
+  </g>
+
+  <!-- Main Budd stainless carbody + rounded Bullet Lounge tail -->
+  <g clip-path="url(#pk-clip)">
+    <rect x="8" y="37" width="325" height="60" fill="url(#pk-body)"/>
+
+    <!-- Arched stainless roof crown -->
+    <rect x="8" y="37" width="325" height="6.2" fill="url(#pk-roof)"/>
+    <line x1="8" y1="43.2" x2="332" y2="43.2" stroke="#8e98a3" stroke-width="0.85"/>
+
+    <!-- VIA Rail Canadian blue and yellow letterboard band (front sleeper section & rear Bullet Lounge) -->
+    <rect x="8" y="43.8" width="128" height="6.4" fill="#004a99"/>
+    <rect x="8" y="50.2" width="128" height="2.7" fill="#f2c200"/>
+    <rect x="254" y="43.8" width="79" height="6.4" fill="#004a99"/>
+    <rect x="254" y="50.2" width="79" height="2.7" fill="#f2c200"/>
+
+    <!-- Subtle stainless structural band under dome window line -->
+    <rect x="136" y="45" width="118" height="10" fill="#dbe1e6"/>
+    <rect x="136" y="50.2" width="118" height="2.7" fill="#f2c200"/>
+    <rect x="136" y="47.2" width="118" height="3.0" fill="#004a99"/>
+
+    <!-- Classic Budd belt rail molding below windows -->
+    <rect x="8" y="73.2" width="325" height="1.6" fill="#eef2f5"/>
+    <line x1="8" y1="74.8" x2="332" y2="74.8" stroke="#838e99" stroke-width="0.9"/>
+
+    <!-- Signature 1950s Budd deep stainless fluting on lower sides & sunken under-dome skirt -->
+    <g stroke="#818c97" stroke-width="0.8" opacity="0.85">
+      <line x1="8" y1="77.2" x2="332" y2="77.2"/>
+      <line x1="8" y1="79.6" x2="332" y2="79.6"/>
+      <line x1="8" y1="82.0" x2="332" y2="82.0"/>
+      <line x1="8" y1="84.4" x2="332" y2="84.4"/>
+      <line x1="8" y1="86.8" x2="332" y2="86.8"/>
+      <line x1="8" y1="89.2" x2="332" y2="89.2"/>
+      <line x1="8" y1="91.6" x2="332" y2="91.6"/>
+      <line x1="138" y1="94.0" x2="250" y2="94.0"/>
+    </g>
+    <g stroke="#f5f8fa" stroke-width="0.5" opacity="0.75">
+      <line x1="8" y1="78.3" x2="332" y2="78.3"/>
+      <line x1="8" y1="80.7" x2="332" y2="80.7"/>
+      <line x1="8" y1="83.1" x2="332" y2="83.1"/>
+      <line x1="8" y1="85.5" x2="332" y2="85.5"/>
+      <line x1="8" y1="87.9" x2="332" y2="87.9"/>
+      <line x1="8" y1="90.3" x2="332" y2="90.3"/>
+    </g>
+
+    <!-- Single front vestibule boarding door (left end) -->
+    <rect x="13" y="52.8" width="14" height="40.7" fill="#c5cdd5" fill-opacity="0.35" stroke="#46525e" stroke-width="0.95"/>
+    <rect x="16.5" y="56" width="7" height="15.5" rx="2.5" fill="url(#pk-glass)" stroke="#141d26" stroke-width="0.75"/>
+    <line x1="11" y1="60" x2="11" y2="86" stroke="#46525e" stroke-width="1" stroke-linecap="round"/>
+    <line x1="29" y1="60" x2="29" y2="86" stroke="#46525e" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- Forward sleeping section windows (3 bedrooms + drawing room corridor side) -->
+    <g fill="url(#pk-glass)" stroke="#384450" stroke-width="0.85">
+      <rect x="37" y="55" width="22" height="17" rx="2.4"/>
+      <rect x="65" y="55" width="22" height="17" rx="2.4"/>
+      <rect x="93" y="55" width="22" height="17" rx="2.4"/>
+      <rect x="121" y="55" width="14" height="17" rx="2.2"/>
+    </g>
+
+    <!-- Lower-level Mural Lounge windows directly beneath the Scenic Dome (slightly lower sill) -->
+    <g fill="url(#pk-glass)" stroke="#384450" stroke-width="0.85">
+      <rect x="150" y="60.5" width="26" height="13.5" rx="2.2"/>
+      <rect x="182" y="60.5" width="26" height="13.5" rx="2.2"/>
+      <rect x="214" y="60.5" width="26" height="13.5" rx="2.2"/>
+    </g>
+
+    <!-- Rear Bullet Lounge panoramic observation windows + curved wrap-around tail window -->
+    <g fill="url(#pk-glass)" stroke="#384450" stroke-width="0.85">
+      <rect x="256" y="55" width="24" height="17" rx="2.4"/>
+      <rect x="285" y="55" width="24" height="17" rx="2.4"/>
+      <path d="M314 55 H327 Q331 59 331 70 V72 H314 Q313 72 313 70 V57 Q313 55 314 55 Z"/>
+    </g>
+
+    <!-- Crisp subtle glass sheen across lower windows -->
+    <g fill="#ffffff" opacity="0.14">
+      <polygon points="41,56 46,56 40,71 38,71"/>
+      <polygon points="69,56 74,56 68,71 66,71"/>
+      <polygon points="97,56 102,56 96,71 94,71"/>
+      <polygon points="154,61.5 160,61.5 154,73 151.5,73"/>
+      <polygon points="186,61.5 192,61.5 186,73 183.5,73"/>
+      <polygon points="218,61.5 224,61.5 218,73 215.5,73"/>
+      <polygon points="260,56 266,56 259,71 257,71"/>
+      <polygon points="289,56 295,56 288,71 286,71"/>
+      <polygon points="317,56 322,56 317,71 315,71"/>
+    </g>
+
+    <!-- Subtle rear tail rounding highlight & red rear marker lamp -->
+    <path d="M324 44 Q330 56 330 88" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.35"/>
+    <circle cx="326.5" cy="46.5" r="1.4" fill="#d43535"/>
+  </g>
+
+  <!-- Iconic Budd Scenic Dome superstructure (15'10" height, y=26) -->
+  <g clip-path="url(#pk-dome-clip)">
+    <!-- Stainless steel dome shell -->
+    <path d="M132 45 C140 32 147 26.5 159 26 H231 C243 26.5 250 32 258 45 Z" fill="url(#pk-roof)"/>
+    <!-- Wrap-over Scenic Dome panoramic glass ribbon -->
+    <path d="M139 44 C145 34.5 151 29.5 160 29 H230 C239 29.5 245 34.5 251 44 Z" fill="url(#pk-dome-glass)" stroke="#23303d" stroke-width="0.9"/>
+    <!-- Curved stainless steel Budd dome mullions (4 wide side bays + sloped end glass) -->
+    <g stroke="#d2d9df" stroke-width="1.6">
+      <line x1="152" y1="29" x2="149" y2="44.5"/>
+      <line x1="173" y1="28.5" x2="173" y2="44.5"/>
+      <line x1="195" y1="28.5" x2="195" y2="44.5"/>
+      <line x1="217" y1="28.5" x2="217" y2="44.5"/>
+      <line x1="238" y1="29" x2="241" y2="44.5"/>
+    </g>
+    <!-- Crisp bright glass sky reflection along the curved upper dome -->
+    <path d="M153 31.2 H237" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.22"/>
+  </g>
+
+  <!-- Crisp outer contour: main body + dome + rounded bullet tail -->
+  <path d="M13 38 H135.5 C142.5 30 149 26.2 159 26 H231 C241 26.2 247.5 30 254.5 38 H312 Q325 38.5 329 49 Q332 58 332 72 V88 Q332 93.5 325 93.5 H254 L249 96.5 H139 L134 93.5 H10 Q8 93.5 8 92 V44 Q8 38.5 13 38 Z" fill="none" stroke="#26323e" stroke-width="1.35" stroke-linejoin="round"/>
+  <!-- Dome base seam line -->
+  <line x1="135" y1="44.8" x2="255" y2="44.8" stroke="#46525e" stroke-width="0.9"/>
+
+  <!-- Left vestibule stepwell stirrup -->
+  <path d="M14.5 93.5 V97.5 H25.5 V93.5" fill="none" stroke="#26323e" stroke-width="1.1"/>
+
+  <!-- Steel rail -->
+  <line x1="2" y1="110.5" x2="338" y2="110.5" stroke="#85909c" stroke-width="1"/>
+  <rect x="2" y="111" width="336" height="2.4" rx="0.6" fill="#46515c"/>
+</svg>
