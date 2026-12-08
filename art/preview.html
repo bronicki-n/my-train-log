@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car art preview</title>
+  <style>
+    body { margin: 0; padding: 24px; font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1f2d3d; background: #f8f9f9; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    p { color: #4b5967; margin: 0 0 20px; max-width: 70ch; }
+    .scale { background: #fff; border: 1px solid #d9dfe3; border-radius: 10px; padding: 16px; margin-bottom: 24px; }
+    .scale img { display: block; width: 340px; height: auto; margin: 6px 0; }
+    table { border-collapse: collapse; background: #fff; border: 1px solid #d9dfe3; }
+    th, td { padding: 8px 12px; border-bottom: 1px solid #edf0f2; text-align: left; vertical-align: middle; }
+    th { font-size: 13px; color: #4b5967; }
+    .s46 { width: 46px; } .s150 { width: 150px; } .s340 { width: 340px; }
+    .grey { background: #f8f9f9; }
+    code { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>Car art preview</h1>
+  <p>Every picture the app uses (the art column of data/equipment_types.csv), at the sizes the app shows them, and all
+    together at full size so you can see they share one scale. Serve the repository (python3 -m http.server) and open
+    this page from it.</p>
+  <div class="scale" id="scale"></div>
+  <table><thead><tr><th>Family</th><th>46 px (leg tables)</th><th>150 px (Equipment page)</th><th class="grey">340 px on the page grey</th><th>File</th></tr></thead><tbody id="rows"></tbody></table>
+  <script>
+    const parse = t => { const [h, ...r] = t.trim().split('\n').map(l => l.split(',')); return r.map(c => Object.fromEntries(h.map((k, i) => [k, c[i] || '']))); };
+    fetch('../data/equipment_types.csv?t=' + Date.now()).then(r => r.text()).then(t => {
+      const seen = new Map();
+      for (const row of parse(t)) if (!seen.has(row.art)) seen.set(row.art, row);
+      const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      document.getElementById('scale').innerHTML = [...seen.values()].map(r => `<img src="../${esc(r.art)}?t=${Date.now()}" alt="${esc(r.family)}" title="${esc(r.family)}">`).join('');
+      document.getElementById('rows').innerHTML = [...seen.values()].map(r => {
+        const src = `../${esc(r.art)}?t=${Date.now()}`;
+        return `<tr><td>${esc(r.family)}<br><small>${esc(r.operator || '')}</small></td><td><img class="s46" src="${src}" alt=""></td><td><img class="s150" src="${src}" alt=""></td><td class="grey"><img class="s340" src="${src}" alt=""></td><td><code>${esc(r.art)}</code></td></tr>`;
+      }).join('');
+    });
+  </script>
+</body>
+</html>

@@ -44,7 +44,7 @@ typed into.
 | `rules/via_stations.csv`, `rules/via_trains.csv` | VIA Rail's stations and trains, made from VIA's timetable feed by `tools/import_via.py`. |
 | `rules/hop_steer.csv` | Keeps a station-to-station hop off one railroad's track (the Canadian's directional running in the Fraser and Thompson canyons: westbound on CN, eastbound on CP). |
 | `rules/extra_track.csv` | Track to add beyond today's Amtrak routes (for detours or old routes). |
-| `art/` | One picture per car family: `superliner.svg`, `viewliner.svg`, `amfleet.svg`. Replace them with your own art (keep the names, or point `art` in `equipment_types.csv` at a PNG). |
+| `art/` | One picture per car family (seven: three Amtrak, four VIA). `art/ART_BRIEF.md` is the brief for replacing them, `art/CREDITS.md` records where each came from, `art/preview.html` shows them at the app's sizes and `tools/check_art.py` checks them. |
 | `app/`, `index.html`, `vendor/` | The site: plain JavaScript modules, Leaflet 1.9.4, Public Sans and Barlow Condensed (all served from here; nothing loads from elsewhere except the optional OpenStreetMap background). |
 
 ## The network and fallen flags
