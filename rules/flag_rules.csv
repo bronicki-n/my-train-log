@@ -1,0 +1,166 @@
+flag,owner,line,box,certainty,override,note
+# Big-box fallen-flag rules for Amtrak track (flags as of about 1950, the same basis as Log Studio).,,,,,,
+# Log Studio's own map_data/fallen_flags.csv is applied first; these fill what it leaves unidentified.,,,,,,
+# owner = today's owner as NARN keys it (BNSF; BNSF/UP for joint); blank = any owner.,,,,,,
+# line = NARN subdivision name or its first whole words; blank = any line.,,,,,,
+# box = west south east north (decimal degrees) tested at the middle of each piece; blank = anywhere.,,,,,,
+# The first matching row wins. override = 1 lets a row beat Log Studio's rule. Lines starting with # are notes.,,,,,,
+# ---- Santa Fe: Southwest Chief, Heartland Flyer, Texas Eagle south of Fort Worth,,,,,,
+ATSF,BNSF,LA JUNTA,,sure,,Dodge City - La Junta (Southwest Chief)
+ATSF,BNSF,BOISE CITY,,sure,,La Junta area
+ATSF,BNSF,RATON,,sure,,Raton Pass (Southwest Chief)
+ATSF,BNSF,GLORIETA,,sure,,Glorieta Pass and Albuquerque
+ATSF,BNSF,GALLUP,,sure,,Albuquerque - Gallup
+ATSF,BNSF,SELIGMAN,,sure,,Winslow - Kingman
+ATSF,BNSF,NEEDLES,,sure,,Needles - Barstow
+ATSF,BNSF,CAJON,,sure,,Cajon Pass
+ATSF,BNSF,SAN BERNARDINO,,sure,,San Bernardino - Fullerton - Los Angeles
+ATSF,BNSF,MARCELINE,,sure,,Kansas City - Fort Madison (Southwest Chief)
+ATSF,BNSF,CHILLICOTHE,,sure,,Fort Madison - Galesburg (Southwest Chief)
+ATSF,BNSF,CAMERON CUTOFF,,sure,,Near Fort Madison
+ATSF,BNSF,TOPEKA,,sure,,Kansas City - Topeka - Newton
+ATSF,BNSF,EMPORIA,,sure,,Kansas City area - Emporia
+ATSF,BNSF,SHEFFIELD FLYOVER,,likely,,Kansas City (built later on the Santa Fe's approach)
+ATSF,BNSF,FORT WORTH,,sure,,Gainesville - Fort Worth - Temple (Gulf Colorado & Santa Fe)
+ATSF,BNSF,RED ROCK,,sure,,Oklahoma City - Gainesville (Heartland Flyer)
+ATSF,BNSF,GALVESTON,,sure,,Temple
+ATSF,GCW,,,likely,,Garden City
+ATSF,BNSF,,-106.5 34.5 -103.5 38.1,likely,,Unnamed BNSF track around Lamy and Trinidad
+KCT,BNSF,KCT,,likely,,Kansas City Terminal
+FW&D,BNSF,WICHITA FALLS,,likely,,Fort Worth (Fort Worth & Denver City)
+# ---- Burlington,,,,,,
+CB&Q,BNSF,BROOKFIELD,,sure,,Galesburg - Macomb - Quincy (Illinois Zephyr / Carl Sandburg)
+CB&Q,BNSF,HANNIBAL,,likely,,St. Louis
+# ---- Great Northern / Northern Pacific / Spokane Portland & Seattle,,,,,,
+SP&S,BNSF,FALLBRIDGE,,sure,,Vancouver WA - Pasco along the Columbia (Empire Builder Portland section)
+SP&S,BNSF,LAKESIDE,,sure,,Pasco - Spokane
+NP,BNSF,SPOKANE,,likely,,Spokane
+GN,BNSF,COLUMBIA RIVER,,sure,,Spokane - Ephrata - Wenatchee
+GN,BNSF,SCENIC,,sure,,Wenatchee - Cascade Tunnel - Everett - Seattle
+NP,BNSF,SEATTLE,,sure,,Seattle - Tacoma - Portland (pool line; NP owned)
+GN,BNSF,BELLINGHAM,,sure,,Everett - Bellingham - Blaine
+GN,BNSF,NEW WESTMINSTER,,sure,,Blaine - New Westminster BC
+NP,TMBL,,,sure,,Point Defiance bypass (NP Prairie Line / Lakeview)
+NP,SDRX,,,likely,,Tacoma
+# ---- Southern Pacific (Sunset Limited / Texas & New Orleans),,,,,,
+SP,UP,LORDSBURG,,sure,,El Paso - Lordsburg - Benson
+SP,AMTK/UP,LORDSBURG,,sure,,El Paso
+SP,UP,GILA,,sure,,Benson - Tucson - Maricopa - Yuma
+SP,UP,YUMA,,sure,,Yuma - Colton / Palm Springs
+SP,UP,ALHAMBRA,,sure,,Pomona - Los Angeles
+SP,UP,VALENTINE,,sure,,El Paso - Alpine
+SP,UP,SANDERSON,,sure,,Alpine - Sanderson - Del Rio
+SP,UP,DEL RIO,,sure,,Del Rio - San Antonio
+SP,UP,GLIDDEN,,sure,,San Antonio - Houston
+SP,UP,TERMINAL,-95.6 29.6 -95.2 29.9,likely,,Houston terminal
+SP,UP,HOUSTON,-95.6 29.6 -95.2 29.9,likely,,Houston belts
+SP,UP,BEAUMONT,,sure,,Houston - Beaumont
+SP,UP,LAFAYETTE,,sure,,Beaumont - Lake Charles - Lafayette
+SP,BNSF/UP,LAFAYETTE,,sure,,Lafayette - New Orleans
+SP,BNSF,LAFAYETTE,,sure,,Lake Charles - New Orleans
+KCS,CPKC,BEAUMONT,,likely,,Beaumont (Kansas City Southern)
+KCS,CPKC,NEW ORLEANS,,likely,,New Orleans (Louisiana & Arkansas)
+# ---- Southern Pacific (Coast Starlight / California / Oregon / Zephyr west),,,,,,
+SP,UP,COAST,,sure,,San Jose - San Luis Obispo
+SP,UP,SANTA BARBARA,,sure,,San Luis Obispo - Santa Barbara - Moorpark
+SP,UP,NILES,,likely,,Oakland - Niles
+SP,UP,MARTINEZ,,sure,,Oakland - Martinez - Sacramento
+SP,UP,SACRAMENTO,,sure,,Sacramento
+SP,UP,VALLEY,,sure,,Sacramento - Redding
+SP,UP,BLACK BUTTE,,sure,,Redding - Dunsmuir - Black Butte
+SP,UP,CASCADE,,sure,,Black Butte - Klamath Falls - Eugene (Cascade Line)
+SP,UP,BROOKLYN,,sure,,Eugene - Portland
+SP,CORP/UP,BROOKLYN,,sure,,Eugene area
+SP,UP,PORTLAND,,likely,,Portland
+SP,UP,ROSEVILLE,,sure,,Roseville - Donner Pass - Reno (California Zephyr)
+SP,UP,NEVADA,,sure,,Reno - Winnemucca (California Zephyr)
+SP,UP,ELKO,,likely,,Winnemucca - Wells paired track (CZ track taken as ex-SP; check)
+SP,UP,LAKESIDE,,sure,,Near Wells
+SP,SCAX,RIVER,,likely,,Los Angeles River Sub
+# ---- Western Pacific (California Zephyr Wells - Salt Lake City),,,,,,
+WP,UP,SHAFTER,,sure,,Wells - Wendover - Salt Lake City
+# ---- Missouri Pacific / Texas & Pacific / Katy (Texas Eagle and Missouri River Runner),,,,,,
+MP,UP,DESOTO,,sure,,St. Louis - Poplar Bluff
+MP,UP,HOXIE,,sure,,Poplar Bluff - Walnut Ridge - Little Rock
+MP,UP,LITTLE ROCK,,sure,,Little Rock - Texarkana
+T&P,UP,MINEOLA,,sure,,Texarkana / Longview - Dallas
+T&P,UP,DALLAS,,sure,,Dallas - Fort Worth
+MKT,UP,WACO,,likely,,Temple - Taylor
+MP,UP,AUSTIN,,sure,,Taylor - Austin - San Antonio (International-Great Northern)
+MP,UP,AUSTIN-TRACK,,sure,,San Marcos - San Antonio second track
+T&P,UP,FORT WORTH,,likely,,Fort Worth
+MKT,UP,GALVESTON,,likely,,Temple
+MP,UP,SEDALIA,,sure,,Kansas City - Sedalia
+MP,UP,JEFFERSON CITY,,sure,,Sedalia - Jefferson City - St. Louis
+# ---- Gulf Mobile & Ohio (ex-Alton: Lincoln Service / Texas Eagle north),,,,,,
+GM&O,UP,JOLIET,,sure,,Joliet - Bloomington
+GM&O,UP,SPRINGFIELD,,sure,,Bloomington - Springfield - Alton
+GM&O,CN,JOLIET,,sure,,Chicago - Joliet
+GM&O,CPKC,EAST ST LOUIS TERMINAL,,likely,,East St. Louis
+GM&O,UP,SPRINGFIELD (UP) / EAST ST LOUIS TERMINAL,,likely,,Alton - East St. Louis
+TRRA,TRRA,,,sure,,Terminal Railroad Association of St. Louis
+# ---- Illinois Central (City of New Orleans / Saluki / Illini),,,,,,
+IC,CN,CHICAGO,,sure,,Chicago - Gilman
+IC,CN,CHAMPAIGN,,sure,,Gilman - Champaign - Effingham
+IC,CN,CENTRALIA,,sure,,Effingham - Centralia - Carbondale
+IC,CN,CAIRO,,sure,,Carbondale - Cairo
+IC,CN,FULTON,,sure,,Fulton - Memphis
+IC,CN,MEMPHIS,,sure,,Memphis
+IC,CN,SHELBY,,sure,,Memphis - Marks
+IC,CN,YAZOO,,sure,,Marks - Yazoo City - Jackson (Yazoo & Mississippi Valley)
+IC,CN,MCCOMB,,sure,,Jackson - McComb - New Orleans
+IC,CN,FREEPORT,,likely,,Chicago
+NOPB,NOPB,,,sure,,New Orleans Public Belt
+NOPB,CN/NOPB,,,likely,,New Orleans
+POST1950,NOUP,,,likely,,New Orleans Union Passenger Terminal (opened 1954)
+POST1950,AMTK,,-90.3 29.8 -89.9 30.1,likely,,New Orleans Union Passenger Terminal tracks
+SAL,AMTK,,-80.5 25.6 -80.0 26.2,likely,,Miami / Hialeah
+# ---- Southern (Crescent),,,,,,
+SOU,NS,NO&NE,,sure,,New Orleans - Meridian (New Orleans & Northeastern)
+SOU,NS,AGS SOUTH,,sure,,Meridian - Birmingham (Alabama Great Southern)
+SOU,NS,EAST END,,sure,,Birmingham - Atlanta
+SOU,NS,ATLANTA,,sure,,Atlanta
+SOU,NS,NORCROSS,,sure,,Atlanta - Norcross
+SOU,NS,GREENVILLE,,sure,,Atlanta - Greenville - Spartanburg
+SOU,NS,NEW ORLEANS TERMINAL,,likely,,New Orleans
+L&N,CSXT,BOYLES,,likely,,Birmingham
+SOU,NS,BOYLES,,likely,,Birmingham
+SOU,NS,NA/WEST END,,likely,,Birmingham
+# ---- Seaboard / Atlantic Coast Line (Silvers, Palmetto, Floridian),,,,,,
+SAL,CSXT,ABERDEEN,,sure,,Raleigh - Southern Pines - Hamlet
+SAL,CSXT,HAMLET,,sure,,Hamlet - Camden - Columbia
+SAL,CSXT,COLUMBIA,,sure,,Columbia - Denmark - Savannah
+ACL,CSXT,CHARLESTON,,sure,,Florence - Kingstree - Charleston - Yemassee
+ACL,CSXT,SAVANNAH WEST,,likely,,Savannah
+SAL,CSXT,SAVANNAH EAST,,likely,,Savannah
+ACL,CSXT,NAHUNTA,,sure,,Savannah - Jesup - Jacksonville
+JT,CSXT,JACKSONVILLE TERMINAL,,sure,,Jacksonville Terminal Company
+ACL,CSXT,SANFORD,,sure,,Jacksonville - Palatka - DeLand - Sanford
+ACL,CSXT,ORLANDO,,sure,,Sanford - Orlando
+ACL,CSXT,CARTERS,,sure,,Kissimmee - Auburndale
+ACL,CSXT,LAKELAND,,sure,,Auburndale - Lakeland - Tampa (Silver Star)
+ACL,CSXT,TAMPA TERMINAL,,likely,,Tampa (Tampa Union Station: ACL and SAL)
+ACL,AMTK,,-82.6 27.8 -82.3 28.1,likely,,Tampa Union Station
+SAL,CSXT,AUBURNDALE,,sure,,Auburndale - Sebring - West Palm Beach
+SAL,CSXT,MIAMI,,sure,,West Palm Beach
+L&N,CSXT,NO&M,,sure,,New Orleans - Mobile
+# ---- Grand Trunk Western / Michigan Central (Michigan),,,,,,
+GTW,CN,FLINT,,sure,,Battle Creek - Flint - Port Huron (Blue Water)
+GTW,CN,HOLLY,,sure,,Detroit - Pontiac
+GTW,CN,SHORE LINE,,likely,,Detroit
+GTW,CN,STRATHROY,,likely,,Port Huron
+NYC,CSAO,MICHIGAN,,sure,,Detroit - Dearborn (Michigan Central)
+NYC,CN/CSAO,,,likely,,Detroit
+# ---- Canada,,,,,,
+CN,CN,GRIMSBY,,sure,,Niagara Falls - Hamilton (Maple Leaf)
+CN,CN,OAKVILLE,,sure,,Hamilton - Toronto
+CN,GO,,,sure,,Toronto area (GO Transit today)
+CN,CN,ROUSES POINT,,likely,,Rouses Point - St-Lambert (Adirondack)
+CN,CN,ST-HYACINTHE,,sure,,Montreal
+CN,CN,NEW WESTMINSTER,,sure,,Vancouver BC
+CN,CN,YALE,,sure,,Vancouver BC
+CN,CN,BURRARD,,likely,,Vancouver BC
+CN,CN,,-73.6 44.9 -73.2 45.6,likely,,Rouses Point - Lacolle
+D&H,CPKC,,-73.6 44.9 -73.2 45.1,likely,,Rouses Point border crossing (Napierville Junction Railway)
+CP,CPKC,,-124 48.9 -122 49.5,likely,,Vancouver BC
+CP,CPKC,,-74 45 -73 46,likely,,Montreal area

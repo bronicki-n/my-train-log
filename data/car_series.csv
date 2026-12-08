@@ -1,0 +1,17 @@
+first,last,type,generation,note
+31000,31047,SL-CBG,I,Superliner I coach-baggage
+31500,31547,SL-CBG,I,Superliner I coach-baggage (renumbered coach-smokers)
+32000,32069,SL-SLP,I,Superliner I sleeper
+32070,32118,SL-SLP,II,Superliner II sleeper
+32500,32505,SL-DLX,II,Superliner II deluxe sleeper (Auto Train)
+33000,33024,SL-LNG,I,Superliner I Sightseer lounge
+33025,33049,SL-LNG,II,Superliner II Sightseer lounge
+34000,34101,SL-COA,I,Superliner I coach
+34102,34139,SL-COA,II,Superliner II coach
+38000,38038,SL-DIN,I,Superliner I diner
+38039,38068,SL-DIN,II,Superliner II diner
+39000,39046,SL-TRN,II,Superliner II transition sleeper (dorm)
+62000,62049,VL-SLP,I,Viewliner I sleeper
+62500,62524,VL-SLP,II,Viewliner II sleeper
+68000,68024,VL-DIN,II,Viewliner II diner
+25000,25124,AF-COA,II,Amfleet II coach

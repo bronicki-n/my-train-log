@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Train Log</title>
+  <meta name="description" content="A log of Amtrak rides: legs, travelers, equipment, and the railroads under the wheels.">
+  <link rel="icon" href="art/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 id="title">My Train Log</h1>
+    <nav id="nav" aria-label="Views">
+      <button data-view="log" aria-current="page">Log</button>
+      <button data-view="stats">Stats</button>
+      <button data-view="travelers">Travelers</button>
+      <button data-view="equipment">Equipment</button>
+      <button data-view="settings">Settings</button>
+    </nav>
+    <button id="sync" class="sync quiet" type="button">Loading</button>
+  </header>
+  <main class="shell">
+    <aside id="panel" class="panel" aria-live="polite"><p id="loading" class="loading">Loading the network…</p></aside>
+    <section class="mapwrap" aria-label="Map">
+      <div id="map"></div>
+      <div class="map-ui">
+        <div class="modes" role="group" aria-label="Colour the map by"><span>Colour by</span><div id="modes"></div></div>
+        <button id="fit" type="button" class="fit">Fit to my legs</button>
+      </div>
+      <div id="legend" class="legend" hidden></div>
+    </section>
+  </main>
+  <button id="mobile-toggle" class="mobile-toggle" type="button">Map</button>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="app/main.js"></script>
+</body>
+</html>

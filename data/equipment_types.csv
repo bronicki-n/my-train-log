@@ -1,0 +1,13 @@
+code,label,family,kind,generation,art,accommodations
+SL-SLP,Superliner sleeper,Superliner,Sleeper,,art/superliner.svg,Roomette|Bedroom|Family Bedroom|Accessible Bedroom
+SL-DLX,Superliner deluxe sleeper,Superliner,Sleeper,II,art/superliner.svg,Bedroom|Family Bedroom|Accessible Bedroom
+SL-TRN,Superliner transition sleeper,Superliner,Sleeper,II,art/superliner.svg,Roomette
+SL-COA,Superliner coach,Superliner,Coach,,art/superliner.svg,Coach seat|Accessible coach seat
+SL-CBG,Superliner coach-baggage,Superliner,Coach,I,art/superliner.svg,Coach seat|Accessible coach seat
+SL-LNG,Superliner Sightseer lounge,Superliner,Lounge,,art/superliner.svg,
+SL-DIN,Superliner diner,Superliner,Diner,,art/superliner.svg,
+VL-SLP,Viewliner sleeper,Viewliner,Sleeper,,art/viewliner.svg,Roomette|Bedroom|Accessible Bedroom
+VL-DIN,Viewliner diner,Viewliner,Diner,II,art/viewliner.svg,
+AF-COA,Amfleet coach,Amfleet,Coach,,art/amfleet.svg,Coach seat|Accessible coach seat
+AF-BUS,Amfleet business class,Amfleet,Coach,,art/amfleet.svg,Business seat
+AF-CAF,Amfleet cafe,Amfleet,Lounge,,art/amfleet.svg,

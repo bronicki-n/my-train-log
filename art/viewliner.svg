@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" role="img" aria-label="Viewliner car (placeholder art)">
+  <rect x="8" y="30" width="324" height="66" rx="9" fill="#d3d7db" stroke="#6b737b" stroke-width="2"/>
+  <rect x="8" y="74" width="324" height="4" fill="#b8322a"/><rect x="8" y="78" width="324" height="3" fill="#ffffff"/><rect x="8" y="81" width="324" height="4" fill="#2457a6"/>
+  <g fill="#2f3b47">
+    <rect x="34" y="36" width="34" height="9" rx="2"/><rect x="82" y="36" width="34" height="9" rx="2"/><rect x="130" y="36" width="34" height="9" rx="2"/><rect x="178" y="36" width="34" height="9" rx="2"/><rect x="226" y="36" width="34" height="9" rx="2"/><rect x="274" y="36" width="34" height="9" rx="2"/>
+    <rect x="34" y="50" width="34" height="20" rx="3"/><rect x="82" y="50" width="34" height="20" rx="3"/><rect x="130" y="50" width="34" height="20" rx="3"/><rect x="178" y="50" width="34" height="20" rx="3"/><rect x="226" y="50" width="34" height="20" rx="3"/><rect x="274" y="50" width="34" height="20" rx="3"/>
+  </g>
+  <rect x="14" y="44" width="14" height="50" fill="#bcc1c6" stroke="#6b737b"/><rect x="312" y="44" width="14" height="50" fill="#bcc1c6" stroke="#6b737b"/>
+  <g fill="#3a3f45"><circle cx="50" cy="104" r="9"/><circle cx="74" cy="104" r="9"/><circle cx="266" cy="104" r="9"/><circle cx="290" cy="104" r="9"/></g>
+</svg>

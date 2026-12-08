@@ -1,0 +1,6 @@
+owner,line,box,note
+# Track to add to the network beyond what today's Amtrak trains use: detour routes, discontinued Amtrak routes.,,,
+# owner = NARN owner key (UP; BNSF/UP); line = NARN line name or its first whole words; box = west south east north.,,,
+# Every NARN edge matching a row (and inside its box) joins the network, so detours can be routed over it.,,,
+# Example (disabled): the UP Overland Route across Wyoming, a California Zephyr detour.,,,
+#UP,EVANSTON,,CZ detours via Wyoming
