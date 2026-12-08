@@ -36,7 +36,8 @@ typed into.
 | `data/config.json` | Site title, repository and branch. |
 | `network/` | The Amtrak network, built by `tools/build_network.py` (below). The app only reads it. |
 | `rules/flag_rules.csv` | Big-box fallen-flag rules (owner + subdivision + optional box). |
-| `rules/extra_stations.csv` | Stations the timetable uses that Log Studio's station list lacks. |
+| `rules/extra_stations.csv` | Station coordinates Log Studio's station list lacks. |
+| `rules/extra_trains.csv` | Trains missing from Log Studio's timetable file (the Gold Runner, which Amtrak publishes in a separate feed): number, name, stops in order. |
 | `rules/extra_track.csv` | Track to add beyond today's Amtrak routes (for detours or old routes). |
 | `art/` | One picture per car family: `superliner.svg`, `viewliner.svg`, `amfleet.svg`. Replace them with your own art (keep the names, or point `art` in `equipment_types.csv` at a PNG). |
 | `app/`, `index.html`, `vendor/` | The site: plain JavaScript modules, Leaflet 1.9.4, Public Sans and Barlow Condensed (all served from here; nothing loads from elsewhere except the optional OpenStreetMap background). |
@@ -46,7 +47,7 @@ typed into.
 `network/` is built from Log Studio's track data: the NARN rail network (USDOT/FRA, public domain), Amtrak's
 stopping patterns, and Log Studio's own fallen-flag rules (`map_data/fallen_flags.csv`). Every train's
 stop-to-stop hops are routed over the network; only track those hops use is kept, split at stations into 8,192
-segments (about 21,000 miles). Each segment's today owner and fallen flag are then **locked** into
+segments (about 21,300 miles). Every station in Log Studio's list (plus `rules/extra_stations.csv`) is placed on that track, so a leg can start or end at any of them, timetabled stop or not. Each segment's today owner and fallen flag are then **locked** into
 `network/segments.json`: Log Studio's rules first, then `rules/flag_rules.csv`, then a neighbour rule for short
 unnamed links. `network/coverage.md` shows where every flag came from and what each box rule set.
 

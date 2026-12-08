@@ -165,7 +165,7 @@ export class TrainMap {
     }
     if (opts.fit !== false) {
       const b = L.latLngBounds([].concat(...lines.map(l => [l[0], l[l.length - 1]])));
-      this.map.fitBounds(b.pad(0.15), { maxZoom: 10, animate: true });
+      this.map.fitBounds(b.pad(0.15), { maxZoom: 10, animate: false });
     }
   }
 

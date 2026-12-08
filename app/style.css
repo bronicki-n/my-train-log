@@ -64,11 +64,11 @@ p { max-width: 70ch; }
 /* buttons */
 button { cursor: pointer; }
 .primary, .actions button, .ghost, .back, .danger, .row button { border-radius: 7px; padding: 8px 14px; border: 1px solid var(--rule); background: #fff; font-weight: 600; }
-.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-.primary:hover { background: var(--blue-d); }
+.primary, .actions .primary, .row .primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.primary:hover, .actions .primary:hover, .row .primary:hover { background: var(--blue-d); }
 .primary:disabled { opacity: .5; cursor: default; }
-.danger { background: var(--red); border-color: var(--red); color: #fff; }
-.ghost { background: transparent; }
+.danger, .actions .danger { background: var(--red); border-color: var(--red); color: #fff; }
+.ghost, .actions .ghost, .row .ghost { background: transparent; }
 .ghost.small { padding: 3px 9px; font-weight: 500; font-size: 13px; }
 .back { border: 0; background: none; padding: 4px 0; color: var(--blue); font-weight: 600; margin-bottom: 6px; }
 .back::before { content: '‹ '; }

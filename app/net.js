@@ -85,12 +85,45 @@ export class Network {
     return t ? t.name : '';
   }
 
-  /** Stops a train calls at (union of its patterns, in the longest pattern's order). */
+  /** A stopping pattern as one run of track: {segs, nodes} (nodes[k] is where segs[k] starts). */
+  patternRun(p) {
+    this._runs = this._runs || new Map();
+    const key = p.join(' ');
+    if (this._runs.has(key)) return this._runs.get(key);
+    const segs = [], nodes = [this.stationNode[p[0]]];
+    for (let k = 0; k < p.length - 1; k++) {
+      for (const sv of this.hops[`${p[k]}-${p[k + 1]}`] || []) {
+        const s = this.segs[sv < 0 ? ~sv : sv];
+        segs.push(sv);
+        nodes.push(sv < 0 ? s.a : s.b);
+      }
+    }
+    const run = { segs, nodes };
+    this._runs.set(key, run);
+    return run;
+  }
+
+  /** Stations at each node, for stations a train passes without a timetabled stop. */
+  nodeStations() {
+    if (!this._nodeSt) {
+      this._nodeSt = new Map();
+      for (const [c, n] of Object.entries(this.stationNode)) {
+        if (!this._nodeSt.has(n)) this._nodeSt.set(n, []);
+        this._nodeSt.get(n).push(c);
+      }
+    }
+    return this._nodeSt;
+  }
+
+  /** Stations along a train's route, its timetabled stops first in order, then any it passes. */
   trainStops(num) {
     const t = this.trains[String(num || '').trim()];
     if (!t) return [];
     const seen = new Set(), out = [];
-    for (const p of [...t.p].sort((a, b) => b.length - a.length)) for (const c of p) if (!seen.has(c)) { seen.add(c); out.push(c); }
+    const ns = this.nodeStations();
+    for (const p of [...t.p].sort((a, b) => b.length - a.length)) {
+      for (const n of this.patternRun(p).nodes) for (const c of ns.get(n) || []) if (!seen.has(c)) { seen.add(c); out.push(c); }
+    }
     return out;
   }
 
@@ -146,17 +179,11 @@ export class Network {
     if (!via.length) {
       const t = this.trains[train];
       if (t) {
+        const fn = this.stationNode[from], tn = this.stationNode[to];
         for (const p of t.p) {
-          const i = p.indexOf(from), j = p.indexOf(to, i + 1);
-          if (i >= 0 && j > i) {
-            const segs = [];
-            for (let k = i; k < j; k++) {
-              const h = this.hops[`${p[k]}-${p[k + 1]}`];
-              if (!h) { problems.push(`No track between ${p[k]} and ${p[k + 1]}.`); continue; }
-              segs.push(...h);
-            }
-            return { segs, ok: !problems.length, method: 'timetable', problems };
-          }
+          const run = this.patternRun(p);
+          const i = run.nodes.indexOf(fn), j = i >= 0 ? run.nodes.indexOf(tn, i + 1) : -1;
+          if (i >= 0 && j > i) return { segs: run.segs.slice(i, j), ok: true, method: 'timetable', problems };
         }
         const sister = this._sisterRoute(train, from, to);
         if (sister) return sister;
@@ -174,6 +201,14 @@ export class Network {
       segs.push(...run);
     }
     return { segs, ok: true, method: via.length ? 'via' : 'shortest', problems };
+  }
+
+  /** True when the train's own timetable runs from one station to the other (no sister train needed). */
+  direct(train, from, to) {
+    const t = this.trains[String(train || '').trim()];
+    if (!t) return false;
+    const fn = this.stationNode[from], tn = this.stationNode[to];
+    return t.p.some(p => { const n = this.patternRun(p).nodes, i = n.indexOf(fn); return i >= 0 && n.indexOf(tn, i + 1) > i; });
   }
 
   /** Trains with the same name (No. 4 for No. 3, No. 27 after No. 7): the cheapest chain of their stops. */

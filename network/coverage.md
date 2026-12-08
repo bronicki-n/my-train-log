@@ -1,16 +1,16 @@
 # Fallen-flag coverage of the Amtrak network
 
-Built 2026-12-07 16:11 from Log Studio's track data. 8192 segments, 21008 miles of track (0 miles of it extra track from rules/extra_track.csv).
+Built 2026-12-07 16:44 from Log Studio's track data. 8402 segments, 21337 miles of track (0 miles of it extra track from rules/extra_track.csv).
 
 | Certainty | Miles | Share |
 |---|---:|---:|
-| sure | 20593 | 98.0% |
-| likely | 398 | 1.9% |
+| sure | 20915 | 98.0% |
+| likely | 405 | 1.9% |
 | inferred | 17 | 0.1% |
 
 | Where the flag came from | Miles |
 |---|---:|
-| rules/flag_rules.csv | 11693 |
+| rules/flag_rules.csv | 12022 |
 | Log Studio's rules | 9298 |
 | Log Studio's inference (links, yards) | 13 |
 | neighbour inference here | 5 |
@@ -19,8 +19,8 @@ Built 2026-12-07 16:11 from Log Studio's track data. 8192 segments, 21008 miles 
 
 | Flag | Railroad | Miles |
 |---|---|---:|
-| SP | Southern Pacific | 3633 |
-| ATSF | Santa Fe | 2472 |
+| SP | Southern Pacific | 3685 |
+| ATSF | Santa Fe | 2749 |
 | GN | Great Northern | 1624 |
 | NYC | New York Central | 1447 |
 | SOU | Southern Railway | 1235 |
@@ -98,6 +98,9 @@ Built 2026-12-07 16:11 from Log Studio's track data. 8192 segments, 21008 miles 
 | ATSF | BNSF | FORT WORTH |  | 193.7 |
 | ATSF | BNSF | RED ROCK |  | 137.6 |
 | ATSF | BNSF | GALVESTON |  | 0.5 |
+| ATSF | BNSF | STOCKTON |  | 168.7 |
+| ATSF | BNSF | BAKERSFIELD |  | 107.5 |
+| ATSF | BNSF | MOJAVE | -119.1 35.3 -118.9 35.45 | 0.7 |
 | ATSF | GCW | any |  | 0.7 |
 | ATSF | BNSF | any | -106.5 34.5 -103.5 38.1 | 11.8 |
 | KCT | BNSF | KCT |  | 1.5 |
@@ -136,6 +139,9 @@ Built 2026-12-07 16:11 from Log Studio's track data. 8192 segments, 21008 miles 
 | SP | UP | NILES |  | 30.5 |
 | SP | UP | MARTINEZ |  | 104.0 |
 | SP | UP | SACRAMENTO |  | 41.2 |
+| SP | UP | FRESNO |  | 46.1 |
+| SP | ACEX | FRESNO |  | 0.4 |
+| SP | UP | TRACY |  | 5.9 |
 | SP | UP | VALLEY |  | 170.9 |
 | SP | UP | BLACK BUTTE |  | 102.2 |
 | SP | UP | CASCADE |  | 149.5 |
@@ -230,3 +236,10 @@ Built 2026-12-07 16:11 from Log Studio's track data. 8192 segments, 21008 miles 
 ## Still unknown (owner, line, a point on it)
 
 Nothing: every Amtrak segment has a flag.
+
+## Stations
+
+544 stations are on the network. Not placed (no Amtrak track within 2 miles, or no coordinates):
+
+- none
+- No coordinates in stations.csv or rules/extra_stations.csv: LAK/LKL

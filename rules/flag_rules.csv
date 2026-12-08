@@ -24,6 +24,9 @@ ATSF,BNSF,SHEFFIELD FLYOVER,,likely,,Kansas City (built later on the Santa Fe's 
 ATSF,BNSF,FORT WORTH,,sure,,Gainesville - Fort Worth - Temple (Gulf Colorado & Santa Fe)
 ATSF,BNSF,RED ROCK,,sure,,Oklahoma City - Gainesville (Heartland Flyer)
 ATSF,BNSF,GALVESTON,,sure,,Temple
+ATSF,BNSF,STOCKTON,,sure,,Richmond - Port Chicago - Stockton - Riverbank (Gold Runner; Santa Fe Valley line)
+ATSF,BNSF,BAKERSFIELD,,sure,,Riverbank - Fresno - Bakersfield (Gold Runner)
+ATSF,BNSF,MOJAVE,-119.1 35.3 -118.9 35.45,likely,,Bakersfield
 ATSF,GCW,,,likely,,Garden City
 ATSF,BNSF,,-106.5 34.5 -103.5 38.1,likely,,Unnamed BNSF track around Lamy and Trinidad
 KCT,BNSF,KCT,,likely,,Kansas City Terminal
@@ -66,6 +69,9 @@ SP,UP,SANTA BARBARA,,sure,,San Luis Obispo - Santa Barbara - Moorpark
 SP,UP,NILES,,likely,,Oakland - Niles
 SP,UP,MARTINEZ,,sure,,Oakland - Martinez - Sacramento
 SP,UP,SACRAMENTO,,sure,,Sacramento
+SP,UP,FRESNO,,sure,,Sacramento - Lodi - Stockton (Gold Runner Sacramento trains)
+SP,ACEX,FRESNO,,likely,,Stockton (ACE-owned piece of the SP Fresno line)
+SP,UP,TRACY,,likely,,Martinez area
 SP,UP,VALLEY,,sure,,Sacramento - Redding
 SP,UP,BLACK BUTTE,,sure,,Redding - Dunsmuir - Black Butte
 SP,UP,CASCADE,,sure,,Black Butte - Klamath Falls - Eugene (Cascade Line)

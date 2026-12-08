@@ -6,3 +6,14 @@ GUI,Guilford,Guilford,CT,41.2759,-72.6738,Shore Line East
 MDS,Madison,Madison,CT,41.2838,-72.5999,Shore Line East
 CLN,Clinton,Clinton,CT,41.2793,-72.5284,Shore Line East
 WSB,Westbrook,Westbrook,CT,41.2885,-72.4481,Shore Line East
+ACA,Antioch-Pittsburg,Antioch,CA,38.0177,-121.8168,Gold Runner (coordinates added here; missing in Log Studio's stations.csv)
+CNL,Col Allensworth State Park,Allensworth,CA,35.8640,-119.3883,Gold Runner (group stop by appointment)
+COC,Corcoran,Corcoran,CA,36.0983,-119.5605,Gold Runner
+MDR,Madera,Madera,CA,37.0032,-120.0930,Gold Runner
+MOD,Modesto,Modesto,CA,37.6716,-120.9659,Gold Runner (Briggsmore)
+TRK,Turlock-Denair,Denair,CA,37.5273,-120.8064,Gold Runner
+WAC,Wasco,Wasco,CA,35.5947,-119.3402,Gold Runner
+LEX,Lexington,Lexington,NC,35.8226,-80.2545,Carolinian / Piedmont
+NYF,New York State Fair,Syracuse,NY,43.0726,-76.2210,Seasonal stop during the fair
+NSF,North Carolina State Fair,Raleigh,NC,35.7946,-78.7132,Seasonal stop during the fair
+ORB,Old Orchard Beach,Old Orchard Beach,ME,43.5157,-70.3772,Downeaster (seasonal)

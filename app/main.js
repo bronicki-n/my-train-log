@@ -246,7 +246,7 @@ function resolveTrain(text, from, to) {
   const name = Object.keys(S.net.trainNames).find(n => n.toLowerCase() === t.toLowerCase());
   if (name) {
     const nums = S.net.trainNames[name];
-    const ok = nums.find(n => S.net.trains[n].p.some(p => { const i = p.indexOf(from); return i >= 0 && p.indexOf(to, i + 1) > i; }));
+    const ok = from && to ? nums.find(n => S.net.route({ train: n, from, to, via: '' }).method === 'timetable') : null;
     return ok || nums.sort((a, b) => a - b)[0];
   }
   return t;
@@ -319,6 +319,12 @@ function readForm() {
   l.from = resolveStation(f.from.value);
   l.to = resolveStation(f.to.value);
   l.train = resolveTrain(f.train.value, l.from, l.to);
+  // a named train typed before the stations: switch to the number that runs this way (No. 702, not 701)
+  const nm = S.net.trainName(l.train);
+  if (nm && l.from && l.to && !S.net.direct(l.train, l.from, l.to)) {
+    const alt = (S.net.trainNames[nm] || []).find(n => S.net.direct(n, l.from, l.to));
+    if (alt) { l.train = alt; f.train.value = `${alt} (${nm})`; }
+  }
   S.edit.detour = f.detour.checked;
   l.via = S.edit.detour ? parseVia(f.via.value).map(c => resolveStation(c) || c).join(', ') : '';
   l.detour_note = S.edit.detour ? f.detour_note.value.trim() : '';

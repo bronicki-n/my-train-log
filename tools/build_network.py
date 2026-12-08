@@ -188,6 +188,20 @@ def main():
                 pats.append(s2)
         if pats:
             trains[t] = {'name': M.train_name(t) or '', 'p': pats}
+    for r in read_rows(os.path.join(out, 'rules', 'extra_trains.csv')):
+        t = (r.get('train') or '').strip()
+        seq = [c for c in (r.get('stops') or '').upper().split() if c]
+        bad = [c for c in seq if c not in stations]
+        if bad:
+            print('  extra train %s: no coordinates for %s (add them to rules/extra_stations.csv)' % (t, bad))
+        seq = [c for c in seq if c in stations]
+        if not t or len(seq) < 2:
+            continue
+        tr = trains.setdefault(t, {'name': '', 'p': []})
+        if r.get('name'):
+            tr['name'] = r['name'].strip()
+        if seq not in tr['p']:
+            tr['p'].append(seq)
     print('trains: %d (stops dropped, no coordinates: %s)' % (len(trains), dict(dropped)))
 
     # ---- route every hop between consecutive stops
@@ -264,6 +278,33 @@ def main():
         for e, i0, i1 in steps:
             used_edges.add(e)
             splits[e].update((i0, i1))
+    # every other station with coordinates: the nearest point of the kept track (within 2 miles), split there
+    cell = 0.05
+    grid = defaultdict(list)
+    for e in used_edges:
+        for k, (x, y) in enumerate(net.geom(e)):
+            grid[(int(x // cell), int(y // cell))].append((e, k, x, y))
+    placed = {}            # code -> (edge, vertex)
+    unplaced = []
+    for c, st in stations.items():
+        if c in snaps and snaps[c] is not None and snaps[c][0] in used_edges:
+            placed[c] = (snaps[c][0], snaps[c][2])
+            continue
+        lon, lat = st['lon'], st['lat']
+        cx, cy = int(lon // cell), int(lat // cell)
+        best = None
+        for i in range(cx - 2, cx + 3):
+            for j in range(cy - 2, cy + 3):
+                for e, k, x, y in grid.get((i, j), ()):
+                    d = hav(lon, lat, x, y)
+                    if best is None or d < best[0]:
+                        best = (d, e, k)
+        if best and best[0] <= 2.0:
+            placed[c] = (best[1], best[2])
+            splits[best[1]].add(best[2])
+        else:
+            unplaced.append((c, st['name'], st['state'], round(best[0], 1) if best else None))
+    print('stations placed on Amtrak track: %d; not placed: %s' % (len(placed), unplaced))
     node_ids = {}
 
     def nid(key):
@@ -387,19 +428,16 @@ def main():
         rows.append([encode(pts), round(s['miles'], 3), oi[s['owner']], li[s['line']], fi[s['flag']],
                      certs.index(s['cert']), srcs.index(s['src']), s['a'], s['b']])
     station_node = {}
-    for c in used_codes:
-        sn = snaps.get(c)
-        if sn is None:
-            continue
-        e, _, k, _ = sn
+    for c, (e, k) in placed.items():
         g_last = net.goff[e + 1] - net.goff[e] - 1
-        if e in used_edges:
-            if k == 0:
-                station_node[c] = node_ids.get(('n', net.eu[e]))
-            elif k == g_last:
-                station_node[c] = node_ids.get(('n', net.ev[e]))
-            else:
-                station_node[c] = node_ids.get(('s', e, k))
+        if k == 0:
+            nd = node_ids.get(('n', net.eu[e]))
+        elif k == g_last:
+            nd = node_ids.get(('n', net.ev[e]))
+        else:
+            nd = node_ids.get(('s', e, k))
+        if nd is not None:
+            station_node[c] = nd
     meta = {'format': NET_FORMAT, 'built': time.strftime('%Y-%m-%d %H:%M'),
             'source': 'NARN rail network (USDOT/FRA, public domain) via Log Studio; Amtrak GTFS stopping patterns',
             'flag_basis': 'fallen flags as of about 1950'}
@@ -409,7 +447,7 @@ def main():
     dump = lambda name, obj: json.dump(obj, open(os.path.join(out, 'network', name), 'w'), separators=(',', ':'))
     dump('segments.json', seg_doc)
     dump('hops.json', {'meta': meta, 'hops': hops})
-    st_out = [stations[c] for c in sorted(stations) if c in used_codes]
+    st_out = [stations[c] for c in sorted(stations) if c in station_node]
     dump('stations.json', {'meta': meta, 'stations': st_out})
     dump('trains.json', {'meta': meta, 'trains': trains})
 
@@ -449,7 +487,7 @@ def main():
         bm = pickle.load(f)
     q = bm['q']
     base = {}
-    tolb = {'land': 0.02, 'lakes': 0.02, 'states': 0.02, 'borders': 0.02}
+    tolb = {'land': 0.004, 'lakes': 0.004, 'states': 0.01, 'borders': 0.01}
     for key in ('land', 'lakes', 'states', 'borders'):
         items = []
         for arr in bm.get(key, []):
@@ -507,6 +545,11 @@ def main():
             rep.append('| %.1f | %s | %s | %.4f, %.4f |' % (mi, o, ln or '(unnamed)', pt[0], pt[1]))
     else:
         rep.append('Nothing: every Amtrak segment has a flag.')
+    rep += ['', '## Stations', '', '%d stations are on the network. Not placed (no Amtrak track within 2 miles, or no coordinates):' % len(station_node), '']
+    rep += ['- %s %s, %s (%s)' % (c, n, stt, ('%s mi from track' % d) if d is not None else 'nothing near') for c, n, stt, d in unplaced] or ['- none']
+    nocoord = sorted(r['code'] for r in lk._STATIONS if not (r.get('lat') and r.get('lon')) and r['code'] not in stations)
+    if nocoord:
+        rep += ['- No coordinates in stations.csv or rules/extra_stations.csv: ' + ', '.join(nocoord)]
     if problems:
         rep += ['', '## Routing problems', ''] + ['- ' + p for p in problems]
     open(os.path.join(out, 'network', 'coverage.md'), 'w').write('\n'.join(rep) + '\n')

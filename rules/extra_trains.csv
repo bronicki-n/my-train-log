@@ -1,0 +1,18 @@
+train,name,stops,note
+# Trains missing from Log Studio's train_stops.json (Amtrak's main GTFS feed). stops = station codes in order.,,,
+# Gold Runner (ex-San Joaquins) runs from its own feed. Sacramento trains 701-704; Oakland trains 710-719.,,,
+702,Gold Runner,SAC LOD SKT MOD TRK MCD MDR FNO HNF COC CNL WAC BFD,Sacramento - Bakersfield
+704,Gold Runner,SAC LOD SKT MOD TRK MCD MDR FNO HNF COC CNL WAC BFD,Sacramento - Bakersfield
+701,Gold Runner,BFD WAC CNL COC HNF FNO MDR MCD TRK MOD SKT LOD SAC,Bakersfield - Sacramento
+703,Gold Runner,BFD WAC CNL COC HNF FNO MDR MCD TRK MOD SKT LOD SAC,Bakersfield - Sacramento
+710,Gold Runner,OKJ EMY RIC MTZ ACA SKN MOD TRK MCD MDR FNO HNF COC CNL WAC BFD,Oakland - Bakersfield
+712,Gold Runner,OKJ EMY RIC MTZ ACA SKN MOD TRK MCD MDR FNO HNF COC CNL WAC BFD,Oakland - Bakersfield
+714,Gold Runner,OKJ EMY RIC MTZ ACA SKN MOD TRK MCD MDR FNO HNF COC CNL WAC BFD,Oakland - Bakersfield
+716,Gold Runner,OKJ EMY RIC MTZ ACA SKN MOD TRK MCD MDR FNO HNF COC CNL WAC BFD,Oakland - Bakersfield
+718,Gold Runner,OKJ EMY RIC MTZ ACA SKN MOD TRK MCD MDR FNO HNF COC CNL WAC BFD,Oakland - Bakersfield
+709,Gold Runner,BFD WAC CNL COC HNF FNO MDR MCD TRK MOD SKN ACA MTZ RIC EMY OKJ,Bakersfield - Oakland
+711,Gold Runner,BFD WAC CNL COC HNF FNO MDR MCD TRK MOD SKN ACA MTZ RIC EMY OKJ,Bakersfield - Oakland
+713,Gold Runner,BFD WAC CNL COC HNF FNO MDR MCD TRK MOD SKN ACA MTZ RIC EMY OKJ,Bakersfield - Oakland
+715,Gold Runner,BFD WAC CNL COC HNF FNO MDR MCD TRK MOD SKN ACA MTZ RIC EMY OKJ,Bakersfield - Oakland
+717,Gold Runner,BFD WAC CNL COC HNF FNO MDR MCD TRK MOD SKN ACA MTZ RIC EMY OKJ,Bakersfield - Oakland
+719,Gold Runner,BFD WAC CNL COC HNF FNO MDR MCD TRK MOD SKN ACA MTZ RIC EMY OKJ,Bakersfield - Oakland
