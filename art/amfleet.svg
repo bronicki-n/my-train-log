@@ -1,9 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" role="img" aria-label="Amfleet car (placeholder art)">
-  <path d="M20 34 Q20 28 30 28 H310 Q320 28 320 34 V90 Q320 96 310 96 H30 Q20 96 20 90 Z" fill="#cdd2d6" stroke="#6b737b" stroke-width="2"/>
-  <rect x="20" y="70" width="300" height="4" fill="#b8322a"/><rect x="20" y="74" width="300" height="3" fill="#ffffff"/><rect x="20" y="77" width="300" height="4" fill="#2457a6"/>
-  <g fill="#2f3b47">
-    <rect x="44" y="44" width="16" height="18" rx="5"/><rect x="72" y="44" width="16" height="18" rx="5"/><rect x="100" y="44" width="16" height="18" rx="5"/><rect x="128" y="44" width="16" height="18" rx="5"/><rect x="156" y="44" width="16" height="18" rx="5"/>
-    <rect x="184" y="44" width="16" height="18" rx="5"/><rect x="212" y="44" width="16" height="18" rx="5"/><rect x="240" y="44" width="16" height="18" rx="5"/><rect x="268" y="44" width="16" height="18" rx="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" role="img" aria-label="Amtrak Amfleet single-level coach">
+  <defs>
+    <!-- Cylindrical "tube" metallic gradient: bright crown, soft upper shoulder, darker lower inward curve -->
+    <linearGradient id="af-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c8d0d8"/>
+      <stop offset="14%" stop-color="#f2f5f8"/>
+      <stop offset="30%" stop-color="#dce2e7"/>
+      <stop offset="68%" stop-color="#cbd2d9"/>
+      <stop offset="86%" stop-color="#aeb7c0"/>
+      <stop offset="100%" stop-color="#8b95a0"/>
+    </linearGradient>
+    <linearGradient id="af-glass" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#14202b"/>
+      <stop offset="55%" stop-color="#223648"/>
+      <stop offset="100%" stop-color="#162432"/>
+    </linearGradient>
+    <clipPath id="af-clip">
+      <path d="M16 42.5 Q170 40.5 324 42.5 Q332 43.5 332 54 V82 Q332 92 323 94 H17 Q8 92 8 82 V54 Q8 43.5 16 42.5 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- End diaphragms -->
+  <rect x="4" y="48" width="5" height="42" rx="1.2" fill="#2c3640" stroke="#1d252d" stroke-width="0.9"/>
+  <rect x="331" y="48" width="5" height="42" rx="1.2" fill="#2c3640" stroke="#1d252d" stroke-width="0.9"/>
+
+  <!-- End couplers -->
+  <path d="M2 91.5 H8 V94.5 H2 Z M332 91.5 H338 V94.5 H332 Z" fill="#3a4550"/>
+
+  <!-- Streamlined underbody equipment shroud -->
+  <path d="M90 93.5 H250 L246 100 H94 Z" fill="#36414c"/>
+  <rect x="114" y="95" width="34" height="3.8" rx="0.8" fill="#495663"/>
+  <rect x="192" y="95" width="34" height="3.8" rx="0.8" fill="#495663"/>
+
+  <!-- Budd Pioneer III trucks & wheels (top of rail y=110) -->
+  <g id="af-trucks">
+    <g>
+      <circle cx="43" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="43" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="43" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <circle cx="71" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="71" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="71" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <path d="M37 97.5 H77 V101.2 H71 V103 H43 V101.2 H37 Z" fill="#36414c" stroke="#1f2730" stroke-width="0.9"/>
+      <rect x="52.5" y="98.2" width="9" height="5.8" rx="1" fill="#52606e"/>
+    </g>
+    <g>
+      <circle cx="269" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="269" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="269" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <circle cx="297" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="297" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="297" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <path d="M263 97.5 H303 V101.2 H297 V103 H269 V101.2 H263 Z" fill="#36414c" stroke="#1f2730" stroke-width="0.9"/>
+      <rect x="278.5" y="98.2" width="9" height="5.8" rx="1" fill="#52606e"/>
+    </g>
   </g>
-  <g fill="#3a3f45"><circle cx="58" cy="104" r="9"/><circle cx="82" cy="104" r="9"/><circle cx="258" cy="104" r="9"/><circle cx="282" cy="104" r="9"/></g>
+
+  <!-- Main tubular carbody -->
+  <g clip-path="url(#af-clip)">
+    <rect x="8" y="40" width="324" height="55" fill="url(#af-body)"/>
+
+    <!-- Upper tubular fluting -->
+    <g stroke="#929ca6" stroke-width="0.65" opacity="0.75">
+      <line x1="8" y1="48.0" x2="332" y2="48.0"/>
+      <line x1="8" y1="50.5" x2="332" y2="50.5"/>
+      <line x1="8" y1="53.0" x2="332" y2="53.0"/>
+      <line x1="8" y1="55.2" x2="332" y2="55.2"/>
+    </g>
+
+    <!-- Lower tubular fluting (curving inward toward bottom) -->
+    <g stroke="#85909b" stroke-width="0.7" opacity="0.8">
+      <line x1="8" y1="79.0" x2="332" y2="79.0"/>
+      <line x1="8" y1="81.4" x2="332" y2="81.4"/>
+      <line x1="8" y1="83.8" x2="332" y2="83.8"/>
+      <line x1="8" y1="86.2" x2="332" y2="86.2"/>
+      <line x1="8" y1="88.6" x2="332" y2="88.6"/>
+      <line x1="8" y1="90.6" x2="332" y2="90.6"/>
+    </g>
+
+    <!-- Amtrak Phase VI (IVb) wide blue window band with red & white pinstripes -->
+    <rect x="8" y="56.3" width="324" height="1.8" fill="#c6282e"/>
+    <rect x="8" y="58.1" width="324" height="1.0" fill="#ffffff"/>
+    <rect x="8" y="59.1" width="324" height="15.8" fill="#0d5ca0"/>
+    <rect x="8" y="74.9" width="324" height="1.0" fill="#ffffff"/>
+    <rect x="8" y="75.9" width="324" height="1.8" fill="#c6282e"/>
+
+    <!-- Amtrak red reflective sill stripe -->
+    <rect x="12" y="91.4" width="316" height="1.8" fill="#c6282e"/>
+
+    <!-- End vestibule doors at BOTH ends (Amfleet I coach) -->
+    <g>
+      <rect x="14" y="54" width="13.5" height="39.5" rx="1.5" fill="none" stroke="#36414c" stroke-width="1"/>
+      <rect x="17.5" y="61" width="6.5" height="12" rx="2.6" fill="url(#af-glass)" stroke="#b3cce2" stroke-width="0.6"/>
+      <line x1="12" y1="62" x2="12" y2="84" stroke="#36414c" stroke-width="0.95" stroke-linecap="round"/>
+      <line x1="29.5" y1="62" x2="29.5" y2="84" stroke="#36414c" stroke-width="0.95" stroke-linecap="round"/>
+
+      <rect x="312.5" y="54" width="13.5" height="39.5" rx="1.5" fill="none" stroke="#36414c" stroke-width="1"/>
+      <rect x="316" y="61" width="6.5" height="12" rx="2.6" fill="url(#af-glass)" stroke="#b3cce2" stroke-width="0.6"/>
+      <line x1="310.5" y1="62" x2="310.5" y2="84" stroke="#36414c" stroke-width="0.95" stroke-linecap="round"/>
+      <line x1="328" y1="62" x2="328" y2="84" stroke="#36414c" stroke-width="0.95" stroke-linecap="round"/>
+    </g>
+
+    <!-- 10 evenly spaced small rounded "airliner" Amfleet windows -->
+    <g fill="url(#af-glass)" stroke="#b8cfe3" stroke-width="0.6">
+      <rect x="40" y="61.4" width="19" height="11.2" rx="4.4"/>
+      <rect x="66.8" y="61.4" width="19" height="11.2" rx="4.4"/>
+      <rect x="93.6" y="61.4" width="19" height="11.2" rx="4.4"/>
+      <rect x="120.4" y="61.4" width="19" height="11.2" rx="4.4"/>
+      <rect x="147.2" y="61.4" width="19" height="11.2" rx="4.4"/>
+      <rect x="174" y="61.4" width="19" height="11.2" rx="4.4"/>
+      <rect x="200.8" y="61.4" width="19" height="11.2" rx="4.4"/>
+      <rect x="227.6" y="61.4" width="19" height="11.2" rx="4.4"/>
+      <rect x="254.4" y="61.4" width="19" height="11.2" rx="4.4"/>
+      <rect x="281.2" y="61.4" width="19" height="11.2" rx="4.4"/>
+    </g>
+    <!-- Subtle glass reflections -->
+    <g fill="#ffffff" opacity="0.16">
+      <rect x="43.5" y="63" width="5" height="2" rx="1"/>
+      <rect x="70.3" y="63" width="5" height="2" rx="1"/>
+      <rect x="97.1" y="63" width="5" height="2" rx="1"/>
+      <rect x="123.9" y="63" width="5" height="2" rx="1"/>
+      <rect x="150.7" y="63" width="5" height="2" rx="1"/>
+      <rect x="177.5" y="63" width="5" height="2" rx="1"/>
+      <rect x="204.3" y="63" width="5" height="2" rx="1"/>
+      <rect x="231.1" y="63" width="5" height="2" rx="1"/>
+      <rect x="257.9" y="63" width="5" height="2" rx="1"/>
+      <rect x="284.7" y="63" width="5" height="2" rx="1"/>
+    </g>
+  </g>
+
+  <!-- Crisp tubular carbody outline -->
+  <path d="M16 42.5 Q170 40.5 324 42.5 Q332 43.5 332 54 V82 Q332 92 323 94 H17 Q8 92 8 82 V54 Q8 43.5 16 42.5 Z" fill="none" stroke="#26323e" stroke-width="1.35" stroke-linejoin="round"/>
+
+  <!-- End stepwell stirrups -->
+  <path d="M16 94 V97.5 H26 V94 M314 94 V97.5 H324 V94" fill="none" stroke="#26323e" stroke-width="1.1"/>
+
+  <!-- Steel rail -->
+  <line x1="2" y1="110.5" x2="338" y2="110.5" stroke="#85909c" stroke-width="1"/>
+  <rect x="2" y="111" width="336" height="2.4" rx="0.6" fill="#46515c"/>
 </svg>
