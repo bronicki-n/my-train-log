@@ -1,7 +1,146 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" role="img" aria-label="VIA stainless steel Budd car (placeholder art)">
-  <rect x="8" y="26" width="324" height="70" rx="8" fill="#d6dadd" stroke="#6b737b" stroke-width="2"/>
-  <g stroke="#b9bfc4" stroke-width="1.5"><line x1="10" y1="80" x2="330" y2="80"/><line x1="10" y1="85" x2="330" y2="85"/><line x1="10" y1="90" x2="330" y2="90"/></g>
-  <rect x="8" y="30" width="324" height="7" fill="#1d3f8f"/><rect x="8" y="37" width="324" height="3" fill="#f2c200"/>
-  <g fill="#2f3b47"><rect x="30" y="46" width="30" height="22" rx="3"/><rect x="72" y="46" width="30" height="22" rx="3"/><rect x="114" y="46" width="30" height="22" rx="3"/><rect x="156" y="46" width="30" height="22" rx="3"/><rect x="198" y="46" width="30" height="22" rx="3"/><rect x="240" y="46" width="30" height="22" rx="3"/><rect x="282" y="46" width="30" height="22" rx="3"/></g>
-  <g fill="#3a3f45"><circle cx="50" cy="104" r="9"/><circle cx="74" cy="104" r="9"/><circle cx="266" cy="104" r="9"/><circle cx="290" cy="104" r="9"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" role="img" aria-label="VIA Rail 1950s Budd stainless steel HEP passenger car">
+  <defs>
+    <linearGradient id="bv-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f7f9"/>
+      <stop offset="14%" stop-color="#e1e6eb"/>
+      <stop offset="56%" stop-color="#d2d9df"/>
+      <stop offset="88%" stop-color="#bec7cf"/>
+      <stop offset="100%" stop-color="#a3adb7"/>
+    </linearGradient>
+    <linearGradient id="bv-roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e9eef1"/>
+      <stop offset="65%" stop-color="#c8d1d9"/>
+      <stop offset="100%" stop-color="#aeb8c1"/>
+    </linearGradient>
+    <linearGradient id="bv-glass" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#192836"/>
+      <stop offset="55%" stop-color="#283d50"/>
+      <stop offset="100%" stop-color="#1c2d3d"/>
+    </linearGradient>
+    <clipPath id="bv-clip">
+      <path d="M13 38 Q170 35.2 327 38 Q332 38.5 332 44 V92 Q332 93.5 330 93.5 H10 Q8 93.5 8 92 V44 Q8 38.5 13 38 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Full-height end diaphragms -->
+  <rect x="4" y="44" width="5" height="49" rx="1.2" fill="#2c3640" stroke="#1d252d" stroke-width="0.9"/>
+  <rect x="331" y="44" width="5" height="49" rx="1.2" fill="#2c3640" stroke="#1d252d" stroke-width="0.9"/>
+
+  <!-- End couplers -->
+  <path d="M2 91 H8 V94 H2 Z M332 91 H338 V94 H332 Z" fill="#3a4550"/>
+
+  <!-- HEP1 underbody battery boxes, inverter & air reservoirs -->
+  <rect x="90" y="93" width="160" height="7.5" rx="1.2" fill="#36414c"/>
+  <rect x="98" y="94.5" width="32" height="5" rx="0.8" fill="#475461"/>
+  <rect x="142" y="94.5" width="26" height="5" rx="2.2" fill="#2a333c"/>
+  <rect x="176" y="94.5" width="34" height="5" rx="0.8" fill="#475461"/>
+  <rect x="218" y="94.5" width="24" height="5" rx="0.8" fill="#2a333c"/>
+
+  <!-- Budd 41-NDO-11 outside-swing-hanger trucks & wheels (top of rail y=110) -->
+  <g id="bv-trucks">
+    <g>
+      <circle cx="43" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="43" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="43" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <circle cx="71" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="71" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="71" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <path d="M34 96.5 H80 V101.2 H74 V104.8 H68 V101.2 H46 V104.8 H40 V101.2 H34 Z" fill="#36414c" stroke="#1f2730" stroke-width="0.9"/>
+      <rect x="51" y="97.8" width="12" height="7" rx="1" fill="#52606e"/>
+      <line x1="52.5" y1="100" x2="61.5" y2="100" stroke="#2a333c" stroke-width="0.9"/>
+      <line x1="52.5" y1="102.5" x2="61.5" y2="102.5" stroke="#2a333c" stroke-width="0.9"/>
+    </g>
+    <g>
+      <circle cx="269" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="269" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="269" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <circle cx="297" cy="103.5" r="6.5" fill="#252d35"/>
+      <circle cx="297" cy="103.5" r="4.1" fill="#4d5a67"/>
+      <circle cx="297" cy="103.5" r="1.7" fill="#8d99a6"/>
+      <path d="M260 96.5 H306 V101.2 H300 V104.8 H294 V101.2 H272 V104.8 H266 V101.2 H260 Z" fill="#36414c" stroke="#1f2730" stroke-width="0.9"/>
+      <rect x="277" y="97.8" width="12" height="7" rx="1" fill="#52606e"/>
+      <line x1="278.5" y1="100" x2="287.5" y2="100" stroke="#2a333c" stroke-width="0.9"/>
+      <line x1="278.5" y1="102.5" x2="287.5" y2="102.5" stroke="#2a333c" stroke-width="0.9"/>
+    </g>
+  </g>
+
+  <!-- Main Budd stainless steel carbody -->
+  <g clip-path="url(#bv-clip)">
+    <rect x="8" y="35" width="324" height="60" fill="url(#bv-body)"/>
+
+    <!-- Corrugated stainless arched roof -->
+    <rect x="8" y="35" width="324" height="7.5" fill="url(#bv-roof)"/>
+    <line x1="8" y1="42.5" x2="332" y2="42.5" stroke="#8e98a3" stroke-width="0.85"/>
+
+    <!-- VIA Rail Canadian blue and yellow letterboard band above windows -->
+    <rect x="8" y="43.5" width="324" height="6.5" fill="#004a99"/>
+    <rect x="8" y="50.0" width="324" height="2.8" fill="#f2c200"/>
+
+    <!-- Classic Budd belt rail molding below windows -->
+    <rect x="8" y="73.2" width="324" height="1.6" fill="#eef2f5"/>
+    <line x1="8" y1="74.8" x2="332" y2="74.8" stroke="#838e99" stroke-width="0.9"/>
+
+    <!-- Signature 1950s Budd deep stainless fluting on lower sides -->
+    <g stroke="#818c97" stroke-width="0.8" opacity="0.85">
+      <line x1="8" y1="77.2" x2="332" y2="77.2"/>
+      <line x1="8" y1="79.6" x2="332" y2="79.6"/>
+      <line x1="8" y1="82.0" x2="332" y2="82.0"/>
+      <line x1="8" y1="84.4" x2="332" y2="84.4"/>
+      <line x1="8" y1="86.8" x2="332" y2="86.8"/>
+      <line x1="8" y1="89.2" x2="332" y2="89.2"/>
+      <line x1="8" y1="91.6" x2="332" y2="91.6"/>
+    </g>
+    <!-- Crisp bright stainless highlights between flutes -->
+    <g stroke="#f5f8fa" stroke-width="0.5" opacity="0.75">
+      <line x1="8" y1="78.3" x2="332" y2="78.3"/>
+      <line x1="8" y1="80.7" x2="332" y2="80.7"/>
+      <line x1="8" y1="83.1" x2="332" y2="83.1"/>
+      <line x1="8" y1="85.5" x2="332" y2="85.5"/>
+      <line x1="8" y1="87.9" x2="332" y2="87.9"/>
+      <line x1="8" y1="90.3" x2="332" y2="90.3"/>
+    </g>
+
+    <!-- Single vestibule boarding door at left end (authentic Budd Manor / HEP1 coach) -->
+    <rect x="13" y="52.8" width="14" height="40.7" fill="#c5cdd5" fill-opacity="0.35" stroke="#46525e" stroke-width="0.95"/>
+    <rect x="16.5" y="56" width="7" height="15.5" rx="2.5" fill="url(#bv-glass)" stroke="#141d26" stroke-width="0.75"/>
+    <line x1="11" y1="60" x2="11" y2="86" stroke="#46525e" stroke-width="1" stroke-linecap="round"/>
+    <line x1="29" y1="60" x2="29" y2="86" stroke="#46525e" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- Long row of classic 1950s Budd panoramic windows -->
+    <g fill="url(#bv-glass)" stroke="#384450" stroke-width="0.85">
+      <rect x="37" y="55" width="24" height="17" rx="2.5"/>
+      <rect x="67" y="55" width="24" height="17" rx="2.5"/>
+      <rect x="97" y="55" width="24" height="17" rx="2.5"/>
+      <rect x="127" y="55" width="24" height="17" rx="2.5"/>
+      <rect x="157" y="55" width="24" height="17" rx="2.5"/>
+      <rect x="187" y="55" width="24" height="17" rx="2.5"/>
+      <rect x="217" y="55" width="24" height="17" rx="2.5"/>
+      <rect x="247" y="55" width="24" height="17" rx="2.5"/>
+      <rect x="277" y="55" width="24" height="17" rx="2.5"/>
+      <!-- Narrow washroom window near blind right end -->
+      <rect x="309" y="55" width="12" height="17" rx="2.2"/>
+    </g>
+    <!-- Crisp subtle glass sheen -->
+    <g fill="#ffffff" opacity="0.14">
+      <polygon points="41,56 47,56 40,71 38,71"/>
+      <polygon points="71,56 77,56 70,71 68,71"/>
+      <polygon points="101,56 107,56 100,71 98,71"/>
+      <polygon points="131,56 137,56 130,71 128,71"/>
+      <polygon points="161,56 167,56 160,71 158,71"/>
+      <polygon points="191,56 197,56 190,71 188,71"/>
+      <polygon points="221,56 227,56 220,71 218,71"/>
+      <polygon points="251,56 257,56 250,71 248,71"/>
+      <polygon points="281,56 287,56 280,71 278,71"/>
+    </g>
+  </g>
+
+  <!-- Crisp carbody outline -->
+  <path d="M13 38 Q170 35.2 327 38 Q332 38.5 332 44 V92 Q332 93.5 330 93.5 H10 Q8 93.5 8 92 V44 Q8 38.5 13 38 Z" fill="none" stroke="#26323e" stroke-width="1.35" stroke-linejoin="round"/>
+
+  <!-- Left vestibule stepwell stirrup -->
+  <path d="M14.5 93.5 V97.5 H25.5 V93.5" fill="none" stroke="#26323e" stroke-width="1.1"/>
+
+  <!-- Steel rail -->
+  <line x1="2" y1="110.5" x2="338" y2="110.5" stroke="#85909c" stroke-width="1"/>
+  <rect x="2" y="111" width="336" height="2.4" rx="0.6" fill="#46515c"/>
 </svg>
